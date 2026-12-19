@@ -101,7 +101,7 @@
   <!-- Toast notifications -->
   <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
 
-  <!-- LOGIN / PAROL GATE (NO Firebase, NO Email, NO crypto.subtle) -->
+  <!-- LOGIN / PAROL GATE (Direct Cloud Account Sync without Email/Password Auth) -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md glass-strong rounded-3xl p-6 sm:p-8 glow-blue animate-in">
       <div class="flex flex-col items-center text-center mb-7">
@@ -112,7 +112,7 @@
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-gradient">Shaxsiy Agent</h1>
         <p class="text-sm text-slate-400 mt-2">
-          <span class="text-electric-400 font-medium">Login va Parol</span> bilan kiring. Mavjud bo'lsa — darhol ochiladi, yangi bo'lsa — avtomatik yaratiladi.
+          Telefon va noutbukdan <span class="text-electric-400 font-medium">1 ta Login va Parol</span> bilan kiring. Barcha kalitlar, sozlamalar va tarix avtomatik sinxronlashadi.
         </p>
       </div>
 
@@ -141,16 +141,18 @@
         </div>
         <div id="auth-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/35 rounded-xl px-3.5 py-2.5"></div>
         <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-xl font-semibold text-sm btn-primary flex items-center justify-center gap-2">
-          <span>Kirish / Akkaunt yaratish</span>
+          <span id="auth-submit-text">Kirish / Akkaunt yaratish</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </button>
       </form>
 
-      <div class="mt-6 pt-5 border-t border-electric-500/15 text-center text-xs text-slate-400 leading-relaxed">
-        Firebase'siz, email'siz, tez va xavfsiz ishlaydi.<br />
-        Boshqa qurilmaga ko'chirish uchun <span class="text-electric-400 font-medium">Sinxronlash</span> bo'limi mavjud.
+      <div class="mt-6 pt-5 border-t border-electric-500/15 text-center text-xs text-slate-400 leading-relaxed flex flex-col items-center gap-2">
+        <span id="auth-sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/5 border border-white/10 text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Bulut tekshirilmoqda...
+        </span>
+        <span>Mavjud login bo'lsa — to'g'ridan-to'g'ri ochiladi.<br />Yangi bo'lsa — avtomatik yaratiladi.</span>
       </div>
     </div>
   </div>
@@ -168,8 +170,8 @@
         </div>
         <div class="min-w-0">
           <div class="font-bold text-base text-white truncate">Shaxsiy Agent</div>
-          <div class="text-[11px] text-electric-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Onlayn
+          <div id="sidebar-sync-status" class="text-[11px] text-amber-300 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Lokal rejim
           </div>
         </div>
       </div>
@@ -224,7 +226,10 @@
           </svg>
         </div>
         <div>
-          <div class="font-bold text-sm leading-tight">Shaxsiy Agent</div>
+          <div class="font-bold text-sm leading-tight flex items-center gap-1.5">
+            <span>Shaxsiy Agent</span>
+            <span id="mobile-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </div>
           <div id="mobile-user-login" class="text-[10px] text-electric-400 truncate max-w-[160px]">-</div>
         </div>
       </div>
@@ -506,17 +511,22 @@
           </div>
         </section>
 
-        <!-- TAB 6: SINXRONLASH -->
+        <!-- TAB 6: SINXRONLASH & ZAXIRA -->
         <section id="tab-sync" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue max-w-3xl">
-            <h2 class="text-xl sm:text-2xl font-bold text-gradient">Qurilmalararo Sinxronlash</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              Telefon va noutbuk o'rtasida barcha API kalitlar, GitHub, Telegram bot, tanlangan model va Tarixni 1 bosishda ko'chirish uchun <strong>Eksport / Import</strong> dan foydalaning.
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-xl sm:text-2xl font-bold text-gradient">Sinxronlash va Zaxira</h2>
+              <span id="sync-tab-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Lokal rejim
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Bulutli sinxronlash yoqilganida, telefon va noutbukdan bir xil <strong>Login va Parol</strong> bilan kirib avtomatik bitta akkauntdan foydalanasiz. Qo'shimcha xavfsizlik uchun quyida qo'lda <strong>JSON zaxira nusxa</strong> ham olishingiz mumkin.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
               <div class="p-5 rounded-2xl bg-obsidian/75 border border-electric-500/25 space-y-3">
-                <h3 class="font-bold text-sm text-white">1. Eksport (Nusxa olish)</h3>
+                <h3 class="font-bold text-sm text-white">1. Eksport (Zaxira olish)</h3>
                 <p class="text-xs text-slate-400">Akkauntingizdagi barcha ma'lumotlarni JSON fayl qilib yuklab oling yoki sinxron kodni nusxalang.</p>
                 <div class="flex flex-col gap-2 pt-1">
                   <button id="export-file-btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold btn-primary">JSON fayl qilib yuklab olish</button>
@@ -526,7 +536,7 @@
 
               <div class="p-5 rounded-2xl bg-obsidian/75 border border-electric-500/25 space-y-3">
                 <h3 class="font-bold text-sm text-white">2. Import (Tiklash)</h3>
-                <p class="text-xs text-slate-400">Boshqa qurilmadan olingan JSON faylni tanlang yoki sinxron kodni quyiga joylang.</p>
+                <p class="text-xs text-slate-400">Zaxiradan olingan JSON faylni tanlang yoki sinxron kodni quyiga joylang.</p>
                 <label class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-semibold glass border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition cursor-pointer">
                   JSON faylni tanlash
                   <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
@@ -536,7 +546,7 @@
 
             <div class="mt-5 space-y-2.5">
               <label for="sync-code-area" class="block text-xs font-medium text-slate-300">Sinxron kod (Eksport/Import uchun)</label>
-              <textarea id="sync-code-area" rows="4" placeholder="Bu yerga boshqa qurilmadan nusxalangan sinxron kodni joylang..."
+              <textarea id="sync-code-area" rows="4" placeholder="Bu yerga nusxalangan sinxron kodni joylang..."
                 class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition font-mono text-[11px]"></textarea>
               <button id="import-code-btn" type="button" class="py-2.5 px-5 rounded-xl font-semibold text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition">
                 Kodni import qilib tiklash
@@ -601,1086 +611,1191 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      // Safe storage with in-memory fallback
-      const memoryStorage = {};
-      function safeGet(key) {
-        try {
-          const val = window.localStorage.getItem(key);
-          return val !== null ? val : (memoryStorage[key] || null);
-        } catch (e) {
-          return memoryStorage[key] || null;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'shaxsiy-agent-default';
+    let db = null;
+    let auth = null;
+    let cloudReady = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function setSyncStatus(isCloud) {
+      cloudReady = isCloud;
+      const authPill = $('auth-sync-pill');
+      const sideStatus = $('sidebar-sync-status');
+      const mobileDot = $('mobile-sync-dot');
+      const tabBadge = $('sync-tab-badge');
+
+      if (isCloud) {
+        if (authPill) authPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Bulut: Ulangan';
+        if (sideStatus) {
+          sideStatus.className = 'text-[11px] text-emerald-400 flex items-center gap-1.5';
+          sideStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Bulut: Ulangan';
+        }
+        if (mobileDot) mobileDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (tabBadge) {
+          tabBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          tabBadge.textContent = 'Bulut: Ulangan';
+        }
+      } else {
+        if (authPill) authPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Lokal rejim';
+        if (sideStatus) {
+          sideStatus.className = 'text-[11px] text-amber-300 flex items-center gap-1.5';
+          sideStatus.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Lokal rejim';
+        }
+        if (mobileDot) mobileDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (tabBadge) {
+          tabBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          tabBadge.textContent = 'Lokal rejim';
         }
       }
-      function safeSet(key, value) {
-        memoryStorage[key] = value;
-        try {
-          window.localStorage.setItem(key, value);
-        } catch (e) {
-          // sandboxed iframe fallback
-        }
-      }
-      function safeRemove(key) {
-        delete memoryStorage[key];
-        try {
-          window.localStorage.removeItem(key);
-        } catch (e) {
-          // sandboxed iframe fallback
-        }
-      }
+    }
 
-      // Synchronous pure-JS hash (no crypto.subtle needed)
-      function simpleHash(str) {
-        let h1 = 0xdeadbeef ^ str.length;
-        let h2 = 0x41c6ce57 ^ str.length;
-        for (let i = 0; i < str.length; i++) {
-          const ch = str.charCodeAt(i);
-          h1 = Math.imul(h1 ^ ch, 2654435761);
-          h2 = Math.imul(h2 ^ ch, 1597334677);
-        }
-        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
-      }
-
-      // Full Gemini Model Catalog
-      const DEFAULT_MODEL_GROUPS = [
-        {
-          label: 'Gemini 4 seriyasi',
-          models: [
-            { id: 'gemini-4.0-pro', name: 'gemini-4.0-pro — Gemini 4.0 Pro' },
-            { id: 'gemini-4.0-flash', name: 'gemini-4.0-flash — Gemini 4.0 Flash' }
-          ]
-        },
-        {
-          label: 'Gemini 3.8 / 3.5 / 3.0 seriyasi',
-          models: [
-            { id: 'gemini-3.8-flash', name: 'gemini-3.8-flash — Gemini 3.8 Flash' },
-            { id: 'gemini-3.5-pro', name: 'gemini-3.5-pro — Gemini 3.5 Pro' },
-            { id: 'gemini-3.5-flash', name: 'gemini-3.5-flash — Gemini 3.5 Flash (Standart)' },
-            { id: 'gemini-3.5-flash-lite', name: 'gemini-3.5-flash-lite — Gemini 3.5 Flash-Lite' },
-            { id: 'gemini-3.0-pro-preview', name: 'gemini-3.0-pro-preview — Gemini 3.0 Pro (Preview)' },
-            { id: 'gemini-3.0-flash-preview', name: 'gemini-3.0-flash-preview — Gemini 3.0 Flash (Preview)' }
-          ]
-        },
-        {
-          label: 'Gemini 2.5 seriyasi',
-          models: [
-            { id: 'gemini-2.5-pro', name: 'gemini-2.5-pro — Gemini 2.5 Pro' },
-            { id: 'gemini-2.5-flash', name: 'gemini-2.5-flash — Gemini 2.5 Flash' },
-            { id: 'gemini-2.5-flash-lite', name: 'gemini-2.5-flash-lite — Gemini 2.5 Flash-Lite' }
-          ]
-        },
-        {
-          label: 'Gemini 2.0 seriyasi',
-          models: [
-            { id: 'gemini-2.0-flash', name: 'gemini-2.0-flash — Gemini 2.0 Flash' },
-            { id: 'gemini-2.0-flash-lite', name: 'gemini-2.0-flash-lite — Gemini 2.0 Flash-Lite' },
-            { id: 'gemini-2.0-flash-thinking-exp', name: 'gemini-2.0-flash-thinking-exp — Thinking Exp' }
-          ]
-        },
-        {
-          label: 'Gemini 1.5 seriyasi',
-          models: [
-            { id: 'gemini-1.5-pro', name: 'gemini-1.5-pro — Gemini 1.5 Pro' },
-            { id: 'gemini-1.5-flash', name: 'gemini-1.5-flash — Gemini 1.5 Flash' },
-            { id: 'gemini-1.5-flash-8b', name: 'gemini-1.5-flash-8b — Gemini 1.5 Flash-8B' }
-          ]
-        }
-      ];
-
-      let dynamicModels = [];
-      const USERS_KEY = 'shaxsiy_agent_users_v4';
-      const SESSION_KEY = 'shaxsiy_agent_session_v4';
-      let currentLogin = null;
-      let timerInterval = null;
-
-      function defaultState() {
-        return {
-          geminiKeys: [],
-          selectedModel: 'gemini-3.5-flash',
-          github: { token: '', username: '' },
-          telegram: { botName: '', botToken: '', chatId: '' },
-          stats: { totalPushes: 0, totalTelegram: 0, totalCalls: 0 },
-          history: []
-        };
-      }
-
-      const state = Object.assign(defaultState(), {
-        lastGenerated: null,
-        isBuilding: false,
-        modalCode: ''
-      });
-
-      const $ = function (id) { return document.getElementById(id); };
-
-      function showToast(message, type) {
-        const container = $('toast-container');
-        if (!container) return;
-        const colors = {
-          success: 'bg-emerald-500/20 border-emerald-500/45 text-emerald-200',
-          error: 'bg-rose-500/20 border-rose-500/45 text-rose-200',
-          warn: 'bg-amber-500/20 border-amber-500/45 text-amber-200',
-          info: 'bg-electric-500/20 border-electric-500/45 text-blue-100'
-        };
-        const el = document.createElement('div');
-        el.className = 'pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md text-xs font-medium shadow-lg animate-in ' + (colors[type] || colors.info);
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(function () { el.remove(); }, 3500);
-      }
-
-      function animateCount(el, target) {
-        if (!el) return;
-        const start = parseInt(el.textContent, 10) || 0;
-        const end = Number(target) || 0;
-        if (start === end) { el.textContent = String(end); return; }
-        const duration = 380;
-        const startTime = performance.now();
-        function tick(now) {
-          const p = Math.min((now - startTime) / duration, 1);
-          el.textContent = String(Math.round(start + (end - start) * p));
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      function updateStatsUI() {
-        const activeKeys = state.geminiKeys.filter(function (k) { return k.status === 'active'; }).length;
-        animateCount($('stat-sites'), state.history.length);
-        animateCount($('stat-keys'), activeKeys);
-        $('stat-keys-total').textContent = state.geminiKeys.length;
-        animateCount($('stat-pushes'), state.stats.totalPushes || 0);
-        animateCount($('stat-telegram'), state.stats.totalTelegram || 0);
-        animateCount($('stat-calls'), state.stats.totalCalls || 0);
-        $('sidebar-keys-badge').textContent = state.geminiKeys.length;
-        $('sidebar-history-badge').textContent = state.history.length;
-        $('stat-bot-name').textContent = state.telegram.botName ? 'Bot: ' + state.telegram.botName : 'Bot: kiritilmagan';
-      }
-
-      function getAllKnownModelIds() {
-        const ids = [];
-        DEFAULT_MODEL_GROUPS.forEach(function (g) {
-          g.models.forEach(function (m) { ids.push(m.id); });
-        });
-        dynamicModels.forEach(function (m) {
-          if (ids.indexOf(m.id) === -1) ids.push(m.id);
-        });
-        return ids;
-      }
-
-      function populateModelSelects() {
-        const allIds = [];
-        let html = '';
-        DEFAULT_MODEL_GROUPS.forEach(function (group) {
-          html += '<optgroup label="' + group.label + '">';
-          group.models.forEach(function (m) {
-            allIds.push(m.id);
-            html += '<option value="' + m.id + '">' + m.name + '</option>';
-          });
-          html += '</optgroup>';
-        });
-
-        const extra = dynamicModels.filter(function (m) { return allIds.indexOf(m.id) === -1; });
-        if (extra.length) {
-          html += '<optgroup label="API orqali yuklangan modellar">';
-          extra.forEach(function (m) {
-            html += '<option value="' + m.id + '">' + m.id + ' — ' + m.name + '</option>';
-          });
-          html += '</optgroup>';
-        }
-
-        html += '<optgroup label="Boshqa"><option value="custom">Boshqa (O\'zim kiritaman)</option></optgroup>';
-        $('agent-model-select').innerHTML = html;
-        $('api-model-select').innerHTML = html;
-        syncModelSelectorsUI();
-      }
-
-      function syncModelSelectorsUI() {
-        const model = state.selectedModel || 'gemini-3.5-flash';
-        const isKnown = getAllKnownModelIds().indexOf(model) !== -1;
-        const val = isKnown ? model : 'custom';
-
-        $('agent-model-select').value = val;
-        $('api-model-select').value = val;
-        $('agent-custom-model-wrap').classList.toggle('hidden', isKnown);
-        $('api-custom-model-wrap').classList.toggle('hidden', isKnown);
-
-        if (!isKnown) {
-          $('agent-custom-model').value = model;
-          $('api-custom-model').value = model;
-        }
-      }
-
-      function getActiveModelId() {
-        const m = (state.selectedModel || '').trim();
-        return (m && m !== 'custom') ? m : 'gemini-3.5-flash';
-      }
-
-      function bindModelSelectors() {
-        function onChange(srcSelect, srcCustom) {
-          if (srcSelect.value === 'custom') {
-            $('agent-model-select').value = 'custom';
-            $('api-model-select').value = 'custom';
-            $('agent-custom-model-wrap').classList.remove('hidden');
-            $('api-custom-model-wrap').classList.remove('hidden');
-            state.selectedModel = srcCustom.value.trim() || 'gemini-3.5-flash';
-            srcCustom.focus();
-          } else {
-            state.selectedModel = srcSelect.value;
-            syncModelSelectorsUI();
-          }
-          saveUserData();
-        }
-        $('agent-model-select').addEventListener('change', function () {
-          onChange($('agent-model-select'), $('agent-custom-model'));
-        });
-        $('api-model-select').addEventListener('change', function () {
-          onChange($('api-model-select'), $('api-custom-model'));
-        });
-        $('agent-custom-model').addEventListener('input', function (e) {
-          state.selectedModel = e.target.value.trim();
-          $('api-custom-model').value = e.target.value;
-          saveUserData();
-        });
-        $('api-custom-model').addEventListener('input', function (e) {
-          state.selectedModel = e.target.value.trim();
-          $('agent-custom-model').value = e.target.value;
-          saveUserData();
-        });
-
-        async function refreshHandler() {
-          const activeKey = state.geminiKeys.find(function (k) { return k.status === 'active'; }) || state.geminiKeys[0];
-          if (!activeKey) {
-            showToast('Avval "Gemini API" bo\'limida kamida 1 ta kalit qo\'shing!', 'warn');
-            return;
-          }
-          showToast('API orqali modellar yuklanmoqda...', 'info');
-          try {
-            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(activeKey.key));
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
-            const list = (data.models || [])
-              .filter(function (m) {
-                return Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.indexOf('generateContent') !== -1;
-              })
-              .map(function (m) {
-                const id = m.name.replace(/^models\//, '');
-                return { id: id, name: m.displayName || id };
-              });
-            if (!list.length) throw new Error('Modellar ro\'yxati bo\'sh qaytdi');
-            dynamicModels = list;
-            populateModelSelects();
-            showToast(list.length + ' ta model yuklandi!', 'success');
-          } catch (err) {
-            showToast('Modellarni yuklab bo\'lmadi: ' + err.message, 'error');
-          }
-        }
-        $('agent-refresh-models-btn').addEventListener('click', refreshHandler);
-        $('api-refresh-models-btn').addEventListener('click', refreshHandler);
-      }
-
-      function getUsers() {
-        try { return JSON.parse(safeGet(USERS_KEY) || '{}'); }
-        catch (e) { return {}; }
-      }
-      function saveUsers(users) {
-        safeSet(USERS_KEY, JSON.stringify(users));
-      }
-      function getDataKey(login) {
-        return 'shaxsiy_agent_data_' + login.toLowerCase();
-      }
-
-      function loadUserData(login) {
-        try {
-          const raw = safeGet(getDataKey(login));
-          const parsed = raw ? JSON.parse(raw) : {};
-          state.geminiKeys = Array.isArray(parsed.geminiKeys) ? parsed.geminiKeys : [];
-          state.selectedModel = parsed.selectedModel || 'gemini-3.5-flash';
-          state.github = parsed.github || { token: '', username: '' };
-          state.telegram = parsed.telegram || { botName: '', botToken: '', chatId: '' };
-          state.stats = parsed.stats || { totalPushes: 0, totalTelegram: 0, totalCalls: 0 };
-          state.history = Array.isArray(parsed.history) ? parsed.history : [];
-        } catch (e) {
-          Object.assign(state, defaultState());
-        }
-        $('gh-token').value = state.github.token || '';
-        $('gh-username').value = state.github.username || '';
-        $('tg-bot-name').value = state.telegram.botName || '';
-        $('tg-bot-token').value = state.telegram.botToken || '';
-        $('tg-chat-id').value = state.telegram.chatId || '';
-        populateModelSelects();
-        renderKeys();
-        renderHistory();
-        updateStatsUI();
-      }
-
-      function saveUserData() {
-        if (!currentLogin) return;
-        safeSet(getDataKey(currentLogin), JSON.stringify({
-          geminiKeys: state.geminiKeys,
-          selectedModel: state.selectedModel,
-          github: state.github,
-          telegram: state.telegram,
-          stats: state.stats,
-          history: state.history
-        }));
-      }
-
-      function switchTab(tabName) {
-        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
-        const target = $('tab-' + tabName);
-        if (target) target.classList.remove('hidden');
-
-        document.querySelectorAll('.nav-btn').forEach(function (btn) {
-          const active = btn.dataset.tab === tabName;
-          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ' + (
-            active ? 'bg-electric-500/20 text-white border border-electric-500/40' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
-          );
-        });
-        document.querySelectorAll('.nav-btn-mobile').forEach(function (btn) {
-          const active = btn.dataset.tab === tabName;
-          btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition ' + (
-            active ? 'bg-electric-500/20 text-electric-400' : 'text-slate-400'
-          );
-        });
-      }
-
-      document.querySelectorAll('[data-tab]').forEach(function (btn) {
-        btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
-      });
-
-      // Password toggle
-      $('toggle-password-btn').addEventListener('click', function () {
-        const inp = $('auth-password');
-        const isPass = inp.type === 'password';
-        inp.type = isPass ? 'text' : 'password';
-        $('eye-icon-show').classList.toggle('hidden', isPass);
-        $('eye-icon-hide').classList.toggle('hidden', !isPass);
-      });
-
-      // Login / Register
-      $('auth-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const login = ($('auth-login').value || '').trim().toLowerCase();
-        const password = $('auth-password').value || '';
-        const errBox = $('auth-error');
-        errBox.classList.add('hidden');
-
-        if (login.length < 2) {
-          errBox.textContent = 'Login kamida 2 ta belgidan iborat bo\'lishi kerak.';
-          errBox.classList.remove('hidden');
+    async function initCloud() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setSyncStatus(false);
           return;
         }
-        if (password.length < 4) {
-          errBox.textContent = 'Parol kamida 4 ta belgidan iborat bo\'lishi kerak.';
-          errBox.classList.remove('hidden');
-          return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
         }
+        setSyncStatus(true);
+      } catch (err) {
+        console.warn('Cloud init fallback to local mode:', err);
+        setSyncStatus(false);
+      }
+    }
 
-        try {
-          const passHash = simpleHash(password);
-          const users = getUsers();
+    function getAccountDocRef(login) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'accounts', login);
+    }
 
-          if (users[login]) {
-            if (users[login].hash !== passHash) {
-              errBox.textContent = 'Parol noto\'g\'ri kiritildi. Iltimos, qayta tekshiring.';
-              errBox.classList.remove('hidden');
-              return;
-            }
-            showToast('Xush kelibsiz, ' + login + '!', 'success');
-          } else {
-            users[login] = { hash: passHash, createdAt: new Date().toISOString() };
-            saveUsers(users);
-            showToast('Yangi akkaunt yaratildi: ' + login, 'success');
-          }
+    // Safe local storage with in-memory fallback
+    const memoryStorage = {};
+    function safeGet(key) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? val : (memoryStorage[key] || null);
+      } catch (e) {
+        return memoryStorage[key] || null;
+      }
+    }
+    function safeSet(key, value) {
+      memoryStorage[key] = value;
+      try { window.localStorage.setItem(key, value); } catch (e) {}
+    }
+    function safeRemove(key) {
+      delete memoryStorage[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
 
-          safeSet(SESSION_KEY, login);
-          enterApp(login);
-        } catch (err) {
-          errBox.textContent = 'Kirishda xatolik: ' + err.message;
-          errBox.classList.remove('hidden');
-        }
+    // Deterministic pure-JS hash (no window.crypto.subtle)
+    function simpleHash(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    // Full Gemini Model Catalog
+    const DEFAULT_MODEL_GROUPS = [
+      {
+        label: 'Gemini 4 seriyasi',
+        models: [
+          { id: 'gemini-4.0-pro', name: 'gemini-4.0-pro — Gemini 4.0 Pro' },
+          { id: 'gemini-4.0-flash', name: 'gemini-4.0-flash — Gemini 4.0 Flash' }
+        ]
+      },
+      {
+        label: 'Gemini 3.8 / 3.5 / 3.0 seriyasi',
+        models: [
+          { id: 'gemini-3.8-flash', name: 'gemini-3.8-flash — Gemini 3.8 Flash' },
+          { id: 'gemini-3.5-pro', name: 'gemini-3.5-pro — Gemini 3.5 Pro' },
+          { id: 'gemini-3.5-flash', name: 'gemini-3.5-flash — Gemini 3.5 Flash (Standart)' },
+          { id: 'gemini-3.5-flash-lite', name: 'gemini-3.5-flash-lite — Gemini 3.5 Flash-Lite' },
+          { id: 'gemini-3.0-pro-preview', name: 'gemini-3.0-pro-preview — Gemini 3.0 Pro (Preview)' },
+          { id: 'gemini-3.0-flash-preview', name: 'gemini-3.0-flash-preview — Gemini 3.0 Flash (Preview)' }
+        ]
+      },
+      {
+        label: 'Gemini 2.5 seriyasi',
+        models: [
+          { id: 'gemini-2.5-pro', name: 'gemini-2.5-pro — Gemini 2.5 Pro' },
+          { id: 'gemini-2.5-flash', name: 'gemini-2.5-flash — Gemini 2.5 Flash' },
+          { id: 'gemini-2.5-flash-lite', name: 'gemini-2.5-flash-lite — Gemini 2.5 Flash-Lite' }
+        ]
+      },
+      {
+        label: 'Gemini 2.0 seriyasi',
+        models: [
+          { id: 'gemini-2.0-flash', name: 'gemini-2.0-flash — Gemini 2.0 Flash' },
+          { id: 'gemini-2.0-flash-lite', name: 'gemini-2.0-flash-lite — Gemini 2.0 Flash-Lite' },
+          { id: 'gemini-2.0-flash-thinking-exp', name: 'gemini-2.0-flash-thinking-exp — Thinking Exp' }
+        ]
+      },
+      {
+        label: 'Gemini 1.5 seriyasi',
+        models: [
+          { id: 'gemini-1.5-pro', name: 'gemini-1.5-pro — Gemini 1.5 Pro' },
+          { id: 'gemini-1.5-flash', name: 'gemini-1.5-flash — Gemini 1.5 Flash' },
+          { id: 'gemini-1.5-flash-8b', name: 'gemini-1.5-flash-8b — Gemini 1.5 Flash-8B' }
+        ]
+      }
+    ];
+
+    let dynamicModels = [];
+    const USERS_KEY = 'shaxsiy_agent_users_v5';
+    const SESSION_KEY = 'shaxsiy_agent_session_v5';
+    let currentLogin = null;
+    let currentPasswordHash = null;
+    let timerInterval = null;
+
+    function defaultState() {
+      return {
+        geminiKeys: [],
+        selectedModel: 'gemini-3.5-flash',
+        github: { token: '', username: '' },
+        telegram: { botName: '', botToken: '', chatId: '' },
+        stats: { totalPushes: 0, totalTelegram: 0, totalCalls: 0 },
+        history: []
+      };
+    }
+
+    const state = Object.assign(defaultState(), {
+      lastGenerated: null,
+      isBuilding: false,
+      modalCode: ''
+    });
+
+    function showToast(message, type) {
+      const container = $('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-500/20 border-emerald-500/45 text-emerald-200',
+        error: 'bg-rose-500/20 border-rose-500/45 text-rose-200',
+        warn: 'bg-amber-500/20 border-amber-500/45 text-amber-200',
+        info: 'bg-electric-500/20 border-electric-500/45 text-blue-100'
+      };
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md text-xs font-medium shadow-lg animate-in ' + (colors[type] || colors.info);
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function animateCount(el, target) {
+      if (!el) return;
+      const start = parseInt(el.textContent, 10) || 0;
+      const end = Number(target) || 0;
+      if (start === end) { el.textContent = String(end); return; }
+      const duration = 380;
+      const startTime = performance.now();
+      function tick(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        el.textContent = String(Math.round(start + (end - start) * p));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function updateStatsUI() {
+      const activeKeys = state.geminiKeys.filter((k) => k.status === 'active').length;
+      animateCount($('stat-sites'), state.history.length);
+      animateCount($('stat-keys'), activeKeys);
+      $('stat-keys-total').textContent = state.geminiKeys.length;
+      animateCount($('stat-pushes'), state.stats.totalPushes || 0);
+      animateCount($('stat-telegram'), state.stats.totalTelegram || 0);
+      animateCount($('stat-calls'), state.stats.totalCalls || 0);
+      $('sidebar-keys-badge').textContent = state.geminiKeys.length;
+      $('sidebar-history-badge').textContent = state.history.length;
+      $('stat-bot-name').textContent = state.telegram.botName ? 'Bot: ' + state.telegram.botName : 'Bot: kiritilmagan';
+    }
+
+    function getAllKnownModelIds() {
+      const ids = [];
+      DEFAULT_MODEL_GROUPS.forEach((g) => g.models.forEach((m) => ids.push(m.id)));
+      dynamicModels.forEach((m) => { if (ids.indexOf(m.id) === -1) ids.push(m.id); });
+      return ids;
+    }
+
+    function populateModelSelects() {
+      const allIds = [];
+      let html = '';
+      DEFAULT_MODEL_GROUPS.forEach((group) => {
+        html += '<optgroup label="' + group.label + '">';
+        group.models.forEach((m) => {
+          allIds.push(m.id);
+          html += '<option value="' + m.id + '">' + m.name + '</option>';
+        });
+        html += '</optgroup>';
       });
 
-      function enterApp(login) {
-        currentLogin = login;
-        $('sidebar-user-login').textContent = login;
-        $('mobile-user-login').textContent = login;
-        $('auth-screen').classList.add('hidden');
-        $('app-screen').classList.remove('hidden');
-        loadUserData(login);
-        switchTab('agent');
-      }
-
-      function handleLogout() {
-        safeRemove(SESSION_KEY);
-        currentLogin = null;
-        $('app-screen').classList.add('hidden');
-        $('auth-screen').classList.remove('hidden');
-        $('auth-password').value = '';
-        showToast('Akkauntdan chiqdingiz', 'info');
-      }
-      $('logout-btn-desktop').addEventListener('click', handleLogout);
-      $('logout-btn-mobile').addEventListener('click', handleLogout);
-
-      function maskKey(key) {
-        if (!key || key.length < 10) return '••••••••';
-        return key.slice(0, 6) + '••••••••' + key.slice(-4);
-      }
-      function slugify(str) {
-        return (str || 'shaxsiy-agent-site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || ('sayt-' + Date.now());
-      }
-      function logConsole(text, color) {
-        const box = $('build-console');
-        const time = new Date().toLocaleTimeString('uz-UZ', { hour12: false });
-        const line = document.createElement('div');
-        line.className = color || 'text-slate-300';
-        line.textContent = '[' + time + '] ' + text;
-        box.appendChild(line);
-        box.scrollTop = box.scrollHeight;
-      }
-      function setProgress(pct, activeStep, doneSteps) {
-        $('build-progress-pct').textContent = pct + '%';
-        $('build-progress-bar').style.width = pct + '%';
-        document.querySelectorAll('.step-card').forEach(function (card) {
-          const step = parseInt(card.dataset.step, 10);
-          card.className = 'step-card p-3 rounded-xl border text-xs transition ' + (step === 5 ? 'col-span-2 sm:col-span-1' : '');
-          if (doneSteps.indexOf(step) !== -1) {
-            card.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
-          } else if (step === activeStep) {
-            card.classList.add('bg-electric-500/20', 'border-electric-500', 'text-white', 'active-step');
-          } else {
-            card.classList.add('bg-obsidian/70', 'border-electric-500/15', 'text-slate-400');
-          }
+      const extra = dynamicModels.filter((m) => allIds.indexOf(m.id) === -1);
+      if (extra.length) {
+        html += '<optgroup label="API orqali yuklangan modellar">';
+        extra.forEach((m) => {
+          html += '<option value="' + m.id + '">' + m.id + ' — ' + m.name + '</option>';
         });
+        html += '</optgroup>';
       }
 
-      function renderKeys() {
-        const container = $('keys-list');
-        $('keys-count-label').textContent = state.geminiKeys.length + ' ta kalit';
-        if (!state.geminiKeys.length) {
-          container.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">Hozircha Gemini API kalit qo\'shilmagan.</div>';
-          updateStatsUI();
-          return;
-        }
-        container.innerHTML = state.geminiKeys.map(function (k, idx) {
-          const badge = k.status === 'active'
-            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Faol</span>'
-            : k.status === 'exhausted'
-              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">Limit tugadi</span>'
-              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-rose-500/15 text-rose-300 border border-rose-500/30">Xatolik</span>';
-          return (
-            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-obsidian/70 border border-electric-500/15">' +
-              '<div class="flex items-center gap-3 min-w-0">' +
-                '<div class="w-8 h-8 rounded-lg bg-electric-500/15 border border-electric-500/25 flex items-center justify-center font-mono text-xs text-electric-400 shrink-0">#' + (idx + 1) + '</div>' +
-                '<div class="min-w-0">' +
-                  '<div class="font-mono text-xs text-slate-200 truncate">' + maskKey(k.key) + '</div>' +
-                  '<div class="text-[11px] text-slate-500 mt-0.5">Ishlatilgan: <span class="font-mono text-slate-300">' + (k.requests || 0) + '</span> marta' + (k.lastError ? ' • ' + k.lastError : '') + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="flex items-center gap-2 self-end sm:self-center">' +
-                badge +
-                '<button type="button" data-reset-key="' + k.id + '" class="px-2.5 py-1 rounded-lg text-[11px] bg-electric-500/15 text-electric-400 hover:bg-electric-500/25 transition">Faollashtirish</button>' +
-                '<button type="button" data-del-key="' + k.id + '" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">O\'chirish</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
+      html += '<optgroup label="Boshqa"><option value="custom">Boshqa (O\'zim kiritaman)</option></optgroup>';
+      $('agent-model-select').innerHTML = html;
+      $('api-model-select').innerHTML = html;
+      syncModelSelectorsUI();
+    }
 
-        container.querySelectorAll('[data-reset-key]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const item = state.geminiKeys.find(function (x) { return x.id === btn.dataset.resetKey; });
-            if (item) {
-              item.status = 'active';
-              item.lastError = '';
-              saveUserData();
-              renderKeys();
-              showToast('Kalit qayta faollashtirildi', 'success');
-            }
-          });
-        });
-        container.querySelectorAll('[data-del-key]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.geminiKeys = state.geminiKeys.filter(function (x) { return x.id !== btn.dataset.delKey; });
-            saveUserData();
-            renderKeys();
-            showToast('Kalit o\'chirildi', 'info');
-          });
-        });
-        updateStatsUI();
+    function syncModelSelectorsUI() {
+      const model = state.selectedModel || 'gemini-3.5-flash';
+      const isKnown = getAllKnownModelIds().indexOf(model) !== -1;
+      const val = isKnown ? model : 'custom';
+
+      $('agent-model-select').value = val;
+      $('api-model-select').value = val;
+      $('agent-custom-model-wrap').classList.toggle('hidden', isKnown);
+      $('api-custom-model-wrap').classList.toggle('hidden', isKnown);
+
+      if (!isKnown) {
+        $('agent-custom-model').value = model;
+        $('api-custom-model').value = model;
       }
+    }
 
-      function renderHistory() {
-        const container = $('history-list');
-        if (!state.history.length) {
-          container.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-500">Hozircha yaratilgan saytlar tarixi bo\'sh.</div>';
-          updateStatsUI();
-          return;
+    function getActiveModelId() {
+      const m = (state.selectedModel || '').trim();
+      return (m && m !== 'custom') ? m : 'gemini-3.5-flash';
+    }
+
+    function bindModelSelectors() {
+      function onChange(srcSelect, srcCustom) {
+        if (srcSelect.value === 'custom') {
+          $('agent-model-select').value = 'custom';
+          $('api-model-select').value = 'custom';
+          $('agent-custom-model-wrap').classList.remove('hidden');
+          $('api-custom-model-wrap').classList.remove('hidden');
+          state.selectedModel = srcCustom.value.trim() || 'gemini-3.5-flash';
+          srcCustom.focus();
+        } else {
+          state.selectedModel = srcSelect.value;
+          syncModelSelectorsUI();
         }
-        const sorted = state.history.slice().sort(function (a, b) {
-          return new Date(b.createdAt) - new Date(a.createdAt);
-        });
-        container.innerHTML = sorted.map(function (item) {
-          const pagesBtn = item.pagesUrl
-            ? '<a href="' + item.pagesUrl + '" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/30 transition inline-flex items-center gap-1">Pages (Live) ↗</a>'
-            : '';
-          const repoBtn = item.githubUrl
-            ? '<a href="' + item.githubUrl + '" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-lg text-[11px] font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition inline-flex items-center gap-1">Repo ↗</a>'
-            : '';
-          return (
-            '<div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-electric-500/20 glow-hover transition flex flex-col gap-3">' +
-              '<div class="flex items-start justify-between gap-2">' +
-                '<div class="min-w-0">' +
-                  '<div class="font-bold text-sm text-white truncate">' + (item.name || 'Nomsiz sayt') + '</div>' +
-                  '<div class="text-[11px] text-slate-400 mt-0.5 font-mono">' + (item.dateText || item.createdAt) + '</div>' +
-                '</div>' +
-                '<span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">' + (item.branch || 'main') + '</span>' +
-              '</div>' +
-              '<p class="text-xs text-slate-300 line-clamp-2">' + (item.prompt || '') + '</p>' +
-              '<div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">' +
-                '<span class="px-2 py-0.5 rounded-md bg-white/5 font-mono">Key #' + (item.keyIndex || 1) + '</span>' +
-                '<span class="px-2 py-0.5 rounded-md bg-electric-500/10 text-electric-300 font-mono">' + (item.model || 'gemini-3.5-flash') + '</span>' +
-              '</div>' +
-              ((pagesBtn || repoBtn) ? '<div class="flex flex-wrap items-center gap-2">' + pagesBtn + repoBtn + '</div>' : '') +
-              '<div class="flex items-center gap-2 pt-1 mt-auto">' +
-                '<button type="button" data-preview-id="' + item.id + '" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-electric-600/25 text-blue-200 border border-electric-500/30 hover:bg-electric-600/40 transition">Ko\'rish / Kod</button>' +
-                '<button type="button" data-del-history="' + item.id + '" class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 transition">O\'chirish</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        container.querySelectorAll('[data-preview-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const item = state.history.find(function (h) { return h.id === btn.dataset.previewId; });
-            if (item && item.code) openPreviewModal(item.name, (item.repoName || 'index') + '.html • main', item.code);
-          });
-        });
-        container.querySelectorAll('[data-del-history]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.history = state.history.filter(function (h) { return h.id !== btn.dataset.delHistory; });
-            saveUserData();
-            renderHistory();
-            showToast('Tarixdan o\'chirildi', 'info');
-          });
-        });
-        updateStatsUI();
-      }
-
-      async function sendTelegramMessage(text) {
-        const botName = state.telegram.botName;
-        const botToken = state.telegram.botToken;
-        const chatId = state.telegram.chatId;
-        if (!botToken || !chatId) return { ok: false, skipped: true };
-        const prefix = botName ? '🤖 *' + botName + '*\n' : '🤖 *Shaxsiy Agent*\n';
-        try {
-          const res = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: prefix + text, parse_mode: 'Markdown' })
-          });
-          const data = await res.json();
-          if (data.ok) {
-            state.stats.totalTelegram = (state.stats.totalTelegram || 0) + 1;
-            saveUserData();
-            updateStatsUI();
-            return { ok: true };
-          }
-          return { ok: false, error: data.description || 'Telegram xatoligi' };
-        } catch (e) {
-          return { ok: false, error: e.message };
-        }
-      }
-
-      async function generateWebsiteWithFailover(prompt) {
-        if (!state.geminiKeys.length) {
-          throw new Error('Kamida 1 ta Gemini API kalit qo\'shing ("Gemini API" bo\'limida).');
-        }
-        const selectedModel = getActiveModelId();
-        const systemInstruction = 'Siz professional veb-dasturchisiz. Foydalanuvchi so\'ragan veb-saytni TO\'LIQ, chiroyli, zamonaviy, mobil va kompyuterga moslashtirilgan YAGONA HTML fayl ko\'rinishida yozing (ichida Tailwind CDN yoki CSS va JS bo\'lsin). Matnlar o\'zbek tilida bo\'lsin. Javobda FAQAT toza HTML kod qaytaring.';
-        let attempts = 0;
-
-        for (let i = 0; i < state.geminiKeys.length; i++) {
-          const keyObj = state.geminiKeys[i];
-          if (keyObj.status === 'exhausted') continue;
-          attempts++;
-          logConsole('Model: ' + selectedModel + ' | Kalit #' + (i + 1) + ' (' + maskKey(keyObj.key) + ') sinab ko\'rilmoqda...', 'text-electric-400');
-          await sendTelegramMessage('⚡ Model: `' + selectedModel + '`\nAPI kalit *#' + (i + 1) + '* ishlatilmoqda...');
-
-          try {
-            const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(selectedModel) + ':generateContent?key=' + encodeURIComponent(keyObj.key);
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemInstruction }] },
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
-              })
-            });
-
-            state.stats.totalCalls = (state.stats.totalCalls || 0) + 1;
-            keyObj.requests = (keyObj.requests || 0) + 1;
-
-            if (res.status === 429 || res.status === 403) {
-              keyObj.status = 'exhausted';
-              keyObj.lastError = 'Limit tugadi (' + res.status + ')';
-              saveUserData();
-              renderKeys();
-              logConsole('⚠️ Kalit #' + (i + 1) + ' limiti tugadi (' + res.status + '). Keyingisiga o\'tilmoqda...', 'text-amber-400');
-              showToast('Kalit #' + (i + 1) + ' limiti tugadi — keyingisiga o\'tildi', 'warn');
-              await sendTelegramMessage('⚠️ Kalit *#' + (i + 1) + '* limiti tugadi. Keyingi kalitga o\'tilmoqda...');
-              continue;
-            }
-
-            if (!res.ok) {
-              const errData = await res.json().catch(function () { return {}; });
-              keyObj.status = 'error';
-              keyObj.lastError = (errData && errData.error && errData.error.message ? errData.error.message.slice(0, 40) : 'HTTP ' + res.status);
-              saveUserData();
-              renderKeys();
-              logConsole('❌ Kalit #' + (i + 1) + ' xatosi: ' + keyObj.lastError, 'text-rose-400');
-              continue;
-            }
-
-            const data = await res.json();
-            let rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
-            rawText = rawText.replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-            if (!rawText || (rawText.indexOf('<html') === -1 && rawText.indexOf('<!DOCTYPE') === -1 && rawText.indexOf('<body') === -1)) {
-              throw new Error('AI to\'liq HTML kod qaytarmadi.');
-            }
-            keyObj.status = 'active';
-            keyObj.lastError = '';
-            saveUserData();
-            renderKeys();
-            return { code: rawText, keyIndex: i + 1, model: selectedModel };
-          } catch (err) {
-            keyObj.lastError = err.message.slice(0, 40);
-            logConsole('❌ Kalit #' + (i + 1) + ' xatosi: ' + err.message, 'text-rose-400');
-          }
-        }
-        if (attempts === 0) throw new Error('Barcha Gemini API kalitlarning limiti tugagan.');
-        throw new Error('Hech bir Gemini API kalit orqali kod olib bo\'lmadi.');
-      }
-
-      // Automatically enable GitHub Pages and switch branch from None to main (/)
-      async function enableGitHubPagesMain(username, repoName, token) {
-        const pagesUrlApi = 'https://api.github.com/repos/' + username + '/' + repoName + '/pages';
-        const headers = {
-          'Authorization': 'Bearer ' + token,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        };
-        const body = JSON.stringify({
-          source: { branch: 'main', path: '/' }
-        });
-
-        try {
-          let res = await fetch(pagesUrlApi, { method: 'POST', headers: headers, body: body });
-          if (res.status === 409) {
-            // Pages already exists -> force source branch to main (/)
-            res = await fetch(pagesUrlApi, { method: 'PUT', headers: headers, body: body });
-          }
-          if (res.ok || res.status === 201 || res.status === 204) {
-            const liveUrl = 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/';
-            logConsole('✅ GitHub Pages: None → main (/) avtomatik yoqildi!', 'text-emerald-400 font-bold');
-            logConsole('🌐 Live sayt: ' + liveUrl, 'text-electric-400');
-            return { ok: true, pagesUrl: liveUrl };
-          }
-          const err = await res.json().catch(function () { return {}; });
-          logConsole('⚠️ GitHub Pages sozlanmadi (' + res.status + '): ' + (err.message || 'Noma\'lum xato'), 'text-amber-300');
-          return { ok: false, pagesUrl: 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/', error: err.message || ('HTTP ' + res.status) };
-        } catch (err) {
-          logConsole('⚠️ GitHub Pages sozlashda xatolik: ' + err.message, 'text-amber-300');
-          return { ok: false, pagesUrl: 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/', error: err.message };
-        }
-      }
-
-      async function pushToGitHub(repoName, htmlCode) {
-        const token = state.github.token;
-        const username = state.github.username;
-        if (!token || !username) return { ok: false, skipped: true, reason: 'GitHub token yoki Username kiritilmagan' };
-        const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
-        let repoUrl = 'https://github.com/' + username + '/' + repoName;
-        let pagesUrl = 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/';
-        try {
-          const checkRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName, { headers: headers });
-          if (checkRes.status === 404) {
-            logConsole('GitHub da "' + repoName + '" reposi yaratilmoqda...', 'text-electric-400');
-            const createRes = await fetch('https://api.github.com/user/repos', {
-              method: 'POST',
-              headers: headers,
-              body: JSON.stringify({ name: repoName, description: 'Shaxsiy Agent yaratgan sayt', private: false, auto_init: true })
-            });
-            if (!createRes.ok) {
-              const err = await createRes.json().catch(function () { return {}; });
-              return { ok: false, error: err.message || 'Repo yaratib bo\'lmadi (' + createRes.status + ')' };
-            }
-            const created = await createRes.json();
-            repoUrl = created.html_url || repoUrl;
-            await new Promise(function (r) { setTimeout(r, 1200); });
-          }
-
-          let sha;
-          const fileCheck = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html?ref=main', { headers: headers });
-          if (fileCheck.ok) {
-            const fcJson = await fileCheck.json();
-            sha = fcJson.sha;
-          }
-
-          const base64Content = btoa(unescape(encodeURIComponent(htmlCode)));
-          const putBody = { message: 'Shaxsiy Agent: sayt yangilandi (main)', content: base64Content, branch: 'main' };
-          if (sha) putBody.sha = sha;
-
-          const putRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html', {
-            method: 'PUT', headers: headers, body: JSON.stringify(putBody)
-          });
-          if (!putRes.ok) {
-            const err = await putRes.json().catch(function () { return {}; });
-            return { ok: false, error: err.message || 'Push xatoligi (' + putRes.status + ')' };
-          }
-
-          // Switch GitHub Pages from None -> main (/)
-          logConsole('GitHub Pages branch "None" → "main (/)" qilinmoqda...', 'text-electric-400');
-          const pagesRes = await enableGitHubPagesMain(username, repoName, token);
-          pagesUrl = pagesRes.pagesUrl || pagesUrl;
-
-          state.stats.totalPushes = (state.stats.totalPushes || 0) + 1;
-          saveUserData();
-          updateStatsUI();
-          return { ok: true, url: repoUrl, pagesUrl: pagesUrl, pagesEnabled: pagesRes.ok };
-        } catch (err) {
-          return { ok: false, error: err.message };
-        }
-      }
-
-      function openPreviewModal(title, subtitle, code) {
-        state.modalCode = code;
-        $('modal-title').textContent = title || 'Sayt ko\'rinishi';
-        $('modal-subtitle').textContent = subtitle || 'index.html • main';
-        $('preview-iframe').classList.remove('hidden');
-        $('preview-code-area').classList.add('hidden');
-        $('modal-toggle-view').textContent = 'Kodni ko\'rish';
-        $('preview-iframe').srcdoc = code;
-        $('preview-code-area').value = code;
-        $('preview-modal').classList.remove('hidden');
-      }
-      $('modal-close-btn').addEventListener('click', function () { $('preview-modal').classList.add('hidden'); });
-      $('modal-toggle-view').addEventListener('click', function () {
-        const showingCode = $('preview-iframe').classList.contains('hidden');
-        $('preview-iframe').classList.toggle('hidden', !showingCode);
-        $('preview-code-area').classList.toggle('hidden', showingCode);
-        $('modal-toggle-view').textContent = showingCode ? 'Kodni ko\'rish' : 'Saytni ko\'rish';
-      });
-      $('modal-copy-btn').addEventListener('click', function () {
-        const ta = $('preview-code-area');
-        const wasHidden = ta.classList.contains('hidden');
-        if (wasHidden) ta.classList.remove('hidden');
-        ta.select();
-        document.execCommand('copy');
-        if (wasHidden) ta.classList.add('hidden');
-        showToast('HTML kod nusxalandi!', 'success');
-      });
-      $('modal-download-btn').addEventListener('click', function () {
-        const blob = new Blob([state.modalCode], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('index.html yuklab olindi', 'success');
-      });
-
-      // BUILD PIPELINE: 01 Nom -> 02 Kod -> 03 Sifat -> 04 GitHub joylash -> 05 Tayyor!
-      $('build-btn').addEventListener('click', async function () {
-        if (state.isBuilding) return;
-        const prompt = $('site-prompt').value.trim();
-        if (!prompt) { showToast('Iltimos, qanday sayt yaratishni yozing!', 'warn'); return; }
-
-        const rawName = $('project-name').value.trim();
-        const displayName = rawName || prompt.slice(0, 36);
-        const repoName = slugify(rawName || ('agent-site-' + Date.now().toString().slice(-5)));
-
-        state.isBuilding = true;
-        $('build-btn').disabled = true;
-        $('build-console').innerHTML = '';
-        $('build-status-dot').className = 'w-2 h-2 rounded-full bg-electric-500 animate-ping';
-
-        const startMs = Date.now();
-        clearInterval(timerInterval);
-        timerInterval = setInterval(function () {
-          $('build-timer').textContent = ((Date.now() - startMs) / 1000).toFixed(1) + 's';
-        }, 100);
-
-        try {
-          // 01 — Nom
-          setProgress(20, 1, []);
-          logConsole('[01 Nom] Loyiha va repo nomi aniqlandi: "' + displayName + '" (' + repoName + ')', 'text-white');
-          await sendTelegramMessage('🚀 *01 — Nom*\nLoyiha: ' + displayName + '\nRepo: `' + repoName + '`\nBranch: `main`');
-
-          // 02 — Kod
-          setProgress(40, 2, [1]);
-          const activeModel = getActiveModelId();
-          logConsole('[02 Kod] Model "' + activeModel + '" orqali veb-sayt kodi yaratilmoqda...', 'text-electric-400');
-          const result = await generateWebsiteWithFailover(prompt);
-          const code = result.code;
-          const keyIndex = result.keyIndex;
-          const model = result.model;
-
-          // 03 — Sifat
-          setProgress(60, 3, [1, 2]);
-          logConsole('[03 Sifat] Kod sifati va to\'liqligi tekshirilmoqda...', 'text-cyan-300');
-          const hasHtml = /<html[\s>]/i.test(code) || /<!DOCTYPE/i.test(code);
-          const codeSizeKb = (new Blob([code]).size / 1024).toFixed(1);
-          logConsole(
-            hasHtml
-              ? '✅ [03 Sifat] Kod sifati tasdiqlandi (' + codeSizeKb + ' KB, Model: ' + model + ', Key #' + keyIndex + ').'
-              : '⚠️ [03 Sifat] Qisman HTML (' + codeSizeKb + ' KB), davom etilmoqda...',
-            hasHtml ? 'text-emerald-400' : 'text-amber-300'
-          );
-          await sendTelegramMessage('🔍 *03 — Sifat*\nHajmi: ' + codeSizeKb + ' KB\nModel: `' + model + '`\nAPI Key: #' + keyIndex);
-
-          state.lastGenerated = { name: displayName, repoName: repoName, code: code };
-          $('preview-last-btn').classList.remove('hidden');
-
-          // 04 — GitHub joylash + Pages: None -> main (/)
-          setProgress(80, 4, [1, 2, 3]);
-          logConsole('[04 GitHub joylash] "' + repoName + '" (main branch) ga yuklanmoqda...', 'text-electric-400');
-          const ghRes = await pushToGitHub(repoName, code);
-          let finalUrl = '';
-          let finalPagesUrl = '';
-          if (ghRes.ok) {
-            finalUrl = ghRes.url;
-            finalPagesUrl = ghRes.pagesUrl;
-            logConsole('✅ [04 GitHub joylash] Repo yuklandi: ' + finalUrl, 'text-emerald-400');
-            showToast('GitHub (main) ga yuklandi va Pages yoqildi!', 'success');
-            await sendTelegramMessage(
-              '📦 *04 — GitHub joylash*\nRepo: ' + finalUrl +
-              '\nPages: `None → main (/)`' +
-              '\nLive sayt: ' + finalPagesUrl
-            );
-          } else if (ghRes.skipped) {
-            logConsole('ℹ️ [04 GitHub joylash] O\'tkazib yuborildi: ' + ghRes.reason, 'text-amber-300');
-          } else {
-            logConsole('⚠️ [04 GitHub joylash] Xatolik: ' + ghRes.error, 'text-rose-400');
-            showToast('GitHub xatoligi: ' + ghRes.error, 'error');
-          }
-
-          // 05 — Tayyor!
-          setProgress(100, 5, [1, 2, 3, 4]);
-          const now = new Date();
-          const dateText = now.toLocaleString('uz-UZ');
-          state.history.push({
-            id: String(Date.now()),
-            name: displayName,
-            repoName: repoName,
-            prompt: prompt,
-            code: code,
-            branch: 'main',
-            keyIndex: keyIndex,
-            model: model,
-            githubUrl: finalUrl,
-            pagesUrl: finalPagesUrl,
-            createdAt: now.toISOString(),
-            dateText: dateText
-          });
-          saveUserData();
-          renderHistory();
-
-          await sendTelegramMessage(
-            '✅ *05 — Tayyor!*\nNomi: ' + displayName +
-            '\nVaqt: ' + dateText +
-            '\nModel: `' + model + '`\nAPI Key: #' + keyIndex +
-            '\nBranch: `main` (Pages: `main /`)' +
-            (finalUrl ? '\nRepo: ' + finalUrl : '') +
-            (finalPagesUrl ? '\nLive sayt: ' + finalPagesUrl : '')
-          );
-          setProgress(100, 0, [1, 2, 3, 4, 5]);
-          logConsole('🎉 [05 Tayyor!] Barcha bosqichlar muvaffaqiyatli yakunlandi!', 'text-emerald-400 font-bold');
-          showToast('Veb-sayt muvaffaqiyatli yaratildi!', 'success');
-          openPreviewModal(displayName, repoName + ' • main', code);
-        } catch (err) {
-          logConsole('❌ Xatolik: ' + err.message, 'text-rose-400 font-bold');
-          showToast(err.message, 'error');
-          await sendTelegramMessage('❌ *Xatolik:* ' + err.message);
-        } finally {
-          clearInterval(timerInterval);
-          state.isBuilding = false;
-          $('build-btn').disabled = false;
-          $('build-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
-        }
-      });
-
-      $('preview-last-btn').addEventListener('click', function () {
-        if (state.lastGenerated) openPreviewModal(state.lastGenerated.name, state.lastGenerated.repoName + ' • main', state.lastGenerated.code);
-      });
-
-      // Bulk API Keys
-      $('add-keys-btn').addEventListener('click', function () {
-        const raw = $('bulk-keys-input').value.trim();
-        if (!raw) { showToast('Kamida 1 ta API kalit kiriting', 'warn'); return; }
-        const lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 10; });
-        if (!lines.length) { showToast('Yaroqli API kalit topilmadi', 'warn'); return; }
-        const existing = new Set(state.geminiKeys.map(function (k) { return k.key; }));
-        let added = 0;
-        lines.forEach(function (key) {
-          if (!existing.has(key)) {
-            state.geminiKeys.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), key: key, status: 'active', requests: 0, lastError: '' });
-            added++;
-          }
-        });
-        $('bulk-keys-input').value = '';
         saveUserData();
-        renderKeys();
-        showToast(added + ' ta yangi Gemini API kalit qo\'shildi!', 'success');
-      });
-
-      $('reset-all-keys-btn').addEventListener('click', function () {
-        state.geminiKeys.forEach(function (k) { k.status = 'active'; k.lastError = ''; });
+      }
+      $('agent-model-select').addEventListener('change', () => onChange($('agent-model-select'), $('agent-custom-model')));
+      $('api-model-select').addEventListener('change', () => onChange($('api-model-select'), $('api-custom-model')));
+      $('agent-custom-model').addEventListener('input', (e) => {
+        state.selectedModel = e.target.value.trim();
+        $('api-custom-model').value = e.target.value;
         saveUserData();
-        renderKeys();
-        showToast('Barcha kalitlar Faol holatga tiklandi', 'success');
       });
-      $('quick-backup-keys-btn').addEventListener('click', function () { $('export-file-btn').click(); });
-
-      // GitHub
-      $('github-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        state.github.token = $('gh-token').value.trim();
-        state.github.username = $('gh-username').value.trim();
+      $('api-custom-model').addEventListener('input', (e) => {
+        state.selectedModel = e.target.value.trim();
+        $('agent-custom-model').value = e.target.value;
         saveUserData();
-        showToast('GitHub sozlamalari saqlandi (Pages: None → main /)', 'success');
       });
 
-      $('gh-check-btn').addEventListener('click', async function () {
-        const token = $('gh-token').value.trim();
-        const box = $('gh-status-box');
-        if (!token) { showToast('Avval GitHub Token kiriting', 'warn'); return; }
-        box.classList.remove('hidden');
-        box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-electric-500/10 border-electric-500/30 text-electric-400';
-        box.textContent = 'GitHub bilan ulanish tekshirilmoqda...';
+      async function refreshHandler() {
+        const activeKey = state.geminiKeys.find((k) => k.status === 'active') || state.geminiKeys[0];
+        if (!activeKey) {
+          showToast('Avval "Gemini API" bo\'limida kamida 1 ta kalit qo\'shing!', 'warn');
+          return;
+        }
+        showToast('API orqali modellar yuklanmoqda...', 'info');
         try {
-          const res = await fetch('https://api.github.com/user', {
-            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
-          });
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(activeKey.key));
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
-          $('gh-username').value = data.login || $('gh-username').value;
-          state.github.token = token;
-          state.github.username = data.login || $('gh-username').value;
-          saveUserData();
-          box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
-          box.textContent = '✅ Ulandi! Foydalanuvchi: @' + data.login + ' (Pages: None → main /)';
-          showToast('GitHub ulandi: @' + data.login, 'success');
+          const list = (data.models || [])
+            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.indexOf('generateContent') !== -1)
+            .map((m) => ({ id: m.name.replace(/^models\//, ''), name: m.displayName || m.name.replace(/^models\//, '') }));
+          if (!list.length) throw new Error('Modellar ro\'yxati bo\'sh qaytdi');
+          dynamicModels = list;
+          populateModelSelects();
+          showToast(list.length + ' ta model yuklandi!', 'success');
         } catch (err) {
-          box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-rose-500/15 border-rose-500/35 text-rose-300';
-          box.textContent = '❌ Ulanib bo\'lmadi: ' + err.message + '. Tokenni tekshiring.';
+          showToast('Modellarni yuklab bo\'lmadi: ' + err.message, 'error');
+        }
+      }
+      $('agent-refresh-models-btn').addEventListener('click', refreshHandler);
+      $('api-refresh-models-btn').addEventListener('click', refreshHandler);
+    }
+
+    function getLocalUsers() {
+      try { return JSON.parse(safeGet(USERS_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveLocalUsers(users) {
+      safeSet(USERS_KEY, JSON.stringify(users));
+    }
+    function getDataKey(login) {
+      return 'shaxsiy_agent_data_' + login.toLowerCase();
+    }
+
+    function applyStateData(parsed) {
+      const d = parsed || {};
+      state.geminiKeys = Array.isArray(d.geminiKeys) ? d.geminiKeys : [];
+      state.selectedModel = d.selectedModel || 'gemini-3.5-flash';
+      state.github = d.github || { token: '', username: '' };
+      state.telegram = d.telegram || { botName: '', botToken: '', chatId: '' };
+      state.stats = d.stats || { totalPushes: 0, totalTelegram: 0, totalCalls: 0 };
+      state.history = Array.isArray(d.history) ? d.history : [];
+
+      $('gh-token').value = state.github.token || '';
+      $('gh-username').value = state.github.username || '';
+      $('tg-bot-name').value = state.telegram.botName || '';
+      $('tg-bot-token').value = state.telegram.botToken || '';
+      $('tg-chat-id').value = state.telegram.chatId || '';
+      populateModelSelects();
+      renderKeys();
+      renderHistory();
+      updateStatsUI();
+    }
+
+    function serializeStateData() {
+      return {
+        geminiKeys: state.geminiKeys,
+        selectedModel: state.selectedModel,
+        github: state.github,
+        telegram: state.telegram,
+        stats: state.stats,
+        history: state.history
+      };
+    }
+
+    async function saveUserData() {
+      if (!currentLogin) return;
+      const dataObj = serializeStateData();
+      safeSet(getDataKey(currentLogin), JSON.stringify(dataObj));
+
+      if (cloudReady && db && currentPasswordHash) {
+        try {
+          await setDoc(getAccountDocRef(currentLogin), {
+            login: currentLogin,
+            passwordHash: currentPasswordHash,
+            data: dataObj,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          console.warn('Cloud save failed:', err);
+          setSyncStatus(false);
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const target = $('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ' + (
+          active ? 'bg-electric-500/20 text-white border border-electric-500/40' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+        );
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition ' + (
+          active ? 'bg-electric-500/20 text-electric-400' : 'text-slate-400'
+        );
+      });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Password toggle
+    $('toggle-password-btn').addEventListener('click', () => {
+      const inp = $('auth-password');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      $('eye-icon-show').classList.toggle('hidden', isPass);
+      $('eye-icon-hide').classList.toggle('hidden', !isPass);
+    });
+
+    // Direct Cloud / Local Login (NO Email/Password Auth)
+    async function authenticateUser(login, passwordHash, isAutoRestore) {
+      const errBox = $('auth-error');
+      if (errBox) errBox.classList.add('hidden');
+
+      if (cloudReady && db) {
+        try {
+          const ref = getAccountDocRef(login);
+          const snap = await getDoc(ref);
+          if (snap.exists()) {
+            const docData = snap.data();
+            if (docData.passwordHash !== passwordHash) {
+              if (!isAutoRestore && errBox) {
+                errBox.textContent = 'Parol noto\'g\'ri!';
+                errBox.classList.remove('hidden');
+              }
+              return { ok: false };
+            }
+            const loadedData = docData.data || defaultState();
+            safeSet(getDataKey(login), JSON.stringify(loadedData));
+            return { ok: true, data: loadedData, isNew: false, source: 'cloud' };
+          } else {
+            const fresh = defaultState();
+            await setDoc(ref, {
+              login,
+              passwordHash,
+              data: fresh,
+              updatedAt: serverTimestamp()
+            });
+            safeSet(getDataKey(login), JSON.stringify(fresh));
+            return { ok: true, data: fresh, isNew: true, source: 'cloud' };
+          }
+        } catch (err) {
+          console.warn('Firestore auth fallback to local:', err);
+          setSyncStatus(false);
+        }
+      }
+
+      // Graceful local fallback
+      const users = getLocalUsers();
+      if (users[login]) {
+        if (users[login].hash !== passwordHash) {
+          if (!isAutoRestore && errBox) {
+            errBox.textContent = 'Parol noto\'g\'ri!';
+            errBox.classList.remove('hidden');
+          }
+          return { ok: false };
+        }
+        const raw = safeGet(getDataKey(login));
+        const parsed = raw ? JSON.parse(raw) : defaultState();
+        return { ok: true, data: parsed, isNew: false, source: 'local' };
+      } else {
+        users[login] = { hash: passwordHash, createdAt: new Date().toISOString() };
+        saveLocalUsers(users);
+        const fresh = defaultState();
+        safeSet(getDataKey(login), JSON.stringify(fresh));
+        return { ok: true, data: fresh, isNew: true, source: 'local' };
+      }
+    }
+
+    $('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const login = ($('auth-login').value || '').trim().toLowerCase();
+      const password = $('auth-password').value || '';
+      const errBox = $('auth-error');
+      const submitBtn = $('auth-submit-btn');
+      const submitText = $('auth-submit-text');
+      errBox.classList.add('hidden');
+
+      if (login.length < 2) {
+        errBox.textContent = 'Login kamida 2 ta belgidan iborat bo\'lishi kerak.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 4) {
+        errBox.textContent = 'Parol kamida 4 ta belgidan iborat bo\'lishi kerak.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitText.textContent = 'Tekshirilmoqda...';
+
+      try {
+        const passHash = simpleHash(password);
+        const res = await authenticateUser(login, passHash, false);
+        if (!res.ok) return;
+
+        safeSet(SESSION_KEY, JSON.stringify({ login, passwordHash: passHash }));
+        currentLogin = login;
+        currentPasswordHash = passHash;
+        enterApp(login, res.data);
+
+        if (res.isNew) {
+          showToast('Yangi akkaunt yaratildi: ' + login + (res.source === 'cloud' ? ' (Bulut)' : ' (Lokal)'), 'success');
+        } else {
+          showToast('Xush kelibsiz, ' + login + '!' + (res.source === 'cloud' ? ' (Bulutdan yuklandi)' : ''), 'success');
+        }
+      } catch (err) {
+        errBox.textContent = 'Kirishda xatolik: ' + err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Kirish / Akkaunt yaratish';
+      }
+    });
+
+    function enterApp(login, data) {
+      currentLogin = login;
+      $('sidebar-user-login').textContent = login;
+      $('mobile-user-login').textContent = login;
+      $('auth-screen').classList.add('hidden');
+      $('app-screen').classList.remove('hidden');
+      applyStateData(data);
+      switchTab('agent');
+    }
+
+    function handleLogout() {
+      safeRemove(SESSION_KEY);
+      currentLogin = null;
+      currentPasswordHash = null;
+      $('app-screen').classList.add('hidden');
+      $('auth-screen').classList.remove('hidden');
+      $('auth-password').value = '';
+      showToast('Akkauntdan chiqdingiz', 'info');
+    }
+    $('logout-btn-desktop').addEventListener('click', handleLogout);
+    $('logout-btn-mobile').addEventListener('click', handleLogout);
+
+    function maskKey(key) {
+      if (!key || key.length < 10) return '••••••••';
+      return key.slice(0, 6) + '••••••••' + key.slice(-4);
+    }
+    function slugify(str) {
+      return (str || 'shaxsiy-agent-site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || ('sayt-' + Date.now());
+    }
+    function logConsole(text, color) {
+      const box = $('build-console');
+      const time = new Date().toLocaleTimeString('uz-UZ', { hour12: false });
+      const line = document.createElement('div');
+      line.className = color || 'text-slate-300';
+      line.textContent = '[' + time + '] ' + text;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+    }
+    function setProgress(pct, activeStep, doneSteps) {
+      $('build-progress-pct').textContent = pct + '%';
+      $('build-progress-bar').style.width = pct + '%';
+      document.querySelectorAll('.step-card').forEach((card) => {
+        const step = parseInt(card.dataset.step, 10);
+        card.className = 'step-card p-3 rounded-xl border text-xs transition ' + (step === 5 ? 'col-span-2 sm:col-span-1' : '');
+        if (doneSteps.indexOf(step) !== -1) {
+          card.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+        } else if (step === activeStep) {
+          card.classList.add('bg-electric-500/20', 'border-electric-500', 'text-white', 'active-step');
+        } else {
+          card.classList.add('bg-obsidian/70', 'border-electric-500/15', 'text-slate-400');
         }
       });
+    }
 
-      // Telegram
-      $('telegram-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        state.telegram.botName = $('tg-bot-name').value.trim();
-        state.telegram.botToken = $('tg-bot-token').value.trim();
-        state.telegram.chatId = $('tg-chat-id').value.trim();
+    function renderKeys() {
+      const container = $('keys-list');
+      $('keys-count-label').textContent = state.geminiKeys.length + ' ta kalit';
+      if (!state.geminiKeys.length) {
+        container.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">Hozircha Gemini API kalit qo\'shilmagan.</div>';
+        updateStatsUI();
+        return;
+      }
+      container.innerHTML = state.geminiKeys.map((k, idx) => {
+        const badge = k.status === 'active'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Faol</span>'
+          : k.status === 'exhausted'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">Limit tugadi</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-rose-500/15 text-rose-300 border border-rose-500/30">Xatolik</span>';
+        return (
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-obsidian/70 border border-electric-500/15">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<div class="w-8 h-8 rounded-lg bg-electric-500/15 border border-electric-500/25 flex items-center justify-center font-mono text-xs text-electric-400 shrink-0">#' + (idx + 1) + '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="font-mono text-xs text-slate-200 truncate">' + maskKey(k.key) + '</div>' +
+                '<div class="text-[11px] text-slate-500 mt-0.5">Ishlatilgan: <span class="font-mono text-slate-300">' + (k.requests || 0) + '</span> marta' + (k.lastError ? ' • ' + k.lastError : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 self-end sm:self-center">' +
+              badge +
+              '<button type="button" data-reset-key="' + k.id + '" class="px-2.5 py-1 rounded-lg text-[11px] bg-electric-500/15 text-electric-400 hover:bg-electric-500/25 transition">Faollashtirish</button>' +
+              '<button type="button" data-del-key="' + k.id + '" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">O\'chirish</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      container.querySelectorAll('[data-reset-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.geminiKeys.find((x) => x.id === btn.dataset.resetKey);
+          if (item) {
+            item.status = 'active';
+            item.lastError = '';
+            saveUserData();
+            renderKeys();
+            showToast('Kalit qayta faollashtirildi', 'success');
+          }
+        });
+      });
+      container.querySelectorAll('[data-del-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.geminiKeys = state.geminiKeys.filter((x) => x.id !== btn.dataset.delKey);
+          saveUserData();
+          renderKeys();
+          showToast('Kalit o\'chirildi', 'info');
+        });
+      });
+      updateStatsUI();
+    }
+
+    function renderHistory() {
+      const container = $('history-list');
+      if (!state.history.length) {
+        container.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-500">Hozircha yaratilgan saytlar tarixi bo\'sh.</div>';
+        updateStatsUI();
+        return;
+      }
+      const sorted = state.history.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      container.innerHTML = sorted.map((item) => {
+        const pagesBtn = item.pagesUrl
+          ? '<a href="' + item.pagesUrl + '" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/30 transition inline-flex items-center gap-1">Pages (Live) ↗</a>'
+          : '';
+        const repoBtn = item.githubUrl
+          ? '<a href="' + item.githubUrl + '" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-lg text-[11px] font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition inline-flex items-center gap-1">Repo ↗</a>'
+          : '';
+        return (
+          '<div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-electric-500/20 glow-hover transition flex flex-col gap-3">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="font-bold text-sm text-white truncate">' + (item.name || 'Nomsiz sayt') + '</div>' +
+                '<div class="text-[11px] text-slate-400 mt-0.5 font-mono">' + (item.dateText || item.createdAt) + '</div>' +
+              '</div>' +
+              '<span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">' + (item.branch || 'main') + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-300 line-clamp-2">' + (item.prompt || '') + '</p>' +
+            '<div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">' +
+              '<span class="px-2 py-0.5 rounded-md bg-white/5 font-mono">Key #' + (item.keyIndex || 1) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md bg-electric-500/10 text-electric-300 font-mono">' + (item.model || 'gemini-3.5-flash') + '</span>' +
+            '</div>' +
+            ((pagesBtn || repoBtn) ? '<div class="flex flex-wrap items-center gap-2">' + pagesBtn + repoBtn + '</div>' : '') +
+            '<div class="flex items-center gap-2 pt-1 mt-auto">' +
+              '<button type="button" data-preview-id="' + item.id + '" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-electric-600/25 text-blue-200 border border-electric-500/30 hover:bg-electric-600/40 transition">Ko\'rish / Kod</button>' +
+              '<button type="button" data-del-history="' + item.id + '" class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 transition">O\'chirish</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      container.querySelectorAll('[data-preview-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.history.find((h) => h.id === btn.dataset.previewId);
+          if (item && item.code) openPreviewModal(item.name, (item.repoName || 'index') + '.html • main', item.code);
+        });
+      });
+      container.querySelectorAll('[data-del-history]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.history = state.history.filter((h) => h.id !== btn.dataset.delHistory);
+          saveUserData();
+          renderHistory();
+          showToast('Tarixdan o\'chirildi', 'info');
+        });
+      });
+      updateStatsUI();
+    }
+
+    async function sendTelegramMessage(text) {
+      const { botName, botToken, chatId } = state.telegram;
+      if (!botToken || !chatId) return { ok: false, skipped: true };
+      const prefix = botName ? '🤖 *' + botName + '*\n' : '🤖 *Shaxsiy Agent*\n';
+      try {
+        const res = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: prefix + text, parse_mode: 'Markdown' })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.stats.totalTelegram = (state.stats.totalTelegram || 0) + 1;
+          saveUserData();
+          updateStatsUI();
+          return { ok: true };
+        }
+        return { ok: false, error: data.description || 'Telegram xatoligi' };
+      } catch (e) {
+        return { ok: false, error: e.message };
+      }
+    }
+
+    async function generateWebsiteWithFailover(prompt) {
+      if (!state.geminiKeys.length) {
+        throw new Error('Kamida 1 ta Gemini API kalit qo\'shing ("Gemini API" bo\'limida).');
+      }
+      const selectedModel = getActiveModelId();
+      const systemInstruction = 'Siz professional veb-dasturchisiz. Foydalanuvchi so\'ragan veb-saytni TO\'LIQ, chiroyli, zamonaviy, mobil va kompyuterga moslashtirilgan YAGONA HTML fayl ko\'rinishida yozing (ichida Tailwind CDN yoki CSS va JS bo\'lsin). Matnlar o\'zbek tilida bo\'lsin. Javobda FAQAT toza HTML kod qaytaring.';
+      let attempts = 0;
+
+      for (let i = 0; i < state.geminiKeys.length; i++) {
+        const keyObj = state.geminiKeys[i];
+        if (keyObj.status === 'exhausted') continue;
+        attempts++;
+        logConsole('Model: ' + selectedModel + ' | Kalit #' + (i + 1) + ' (' + maskKey(keyObj.key) + ') sinab ko\'rilmoqda...', 'text-electric-400');
+        await sendTelegramMessage('⚡ Model: `' + selectedModel + '`\nAPI kalit *#' + (i + 1) + '* ishlatilmoqda...');
+
+        try {
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(selectedModel) + ':generateContent?key=' + encodeURIComponent(keyObj.key);
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
+            })
+          });
+
+          state.stats.totalCalls = (state.stats.totalCalls || 0) + 1;
+          keyObj.requests = (keyObj.requests || 0) + 1;
+
+          if (res.status === 429 || res.status === 403) {
+            keyObj.status = 'exhausted';
+            keyObj.lastError = 'Limit tugadi (' + res.status + ')';
+            saveUserData();
+            renderKeys();
+            logConsole('⚠️ Kalit #' + (i + 1) + ' limiti tugadi (' + res.status + '). Keyingisiga o\'tilmoqda...', 'text-amber-400');
+            showToast('Kalit #' + (i + 1) + ' limiti tugadi — keyingisiga o\'tildi', 'warn');
+            await sendTelegramMessage('⚠️ Kalit *#' + (i + 1) + '* limiti tugadi. Keyingi kalitga o\'tilmoqda...');
+            continue;
+          }
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            keyObj.status = 'error';
+            keyObj.lastError = (errData && errData.error && errData.error.message ? errData.error.message.slice(0, 40) : 'HTTP ' + res.status);
+            saveUserData();
+            renderKeys();
+            logConsole('❌ Kalit #' + (i + 1) + ' xatosi: ' + keyObj.lastError, 'text-rose-400');
+            continue;
+          }
+
+          const data = await res.json();
+          let rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+          rawText = rawText.replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+          if (!rawText || (rawText.indexOf('<html') === -1 && rawText.indexOf('<!DOCTYPE') === -1 && rawText.indexOf('<body') === -1)) {
+            throw new Error('AI to\'liq HTML kod qaytarmadi.');
+          }
+          keyObj.status = 'active';
+          keyObj.lastError = '';
+          saveUserData();
+          renderKeys();
+          return { code: rawText, keyIndex: i + 1, model: selectedModel };
+        } catch (err) {
+          keyObj.lastError = err.message.slice(0, 40);
+          logConsole('❌ Kalit #' + (i + 1) + ' xatosi: ' + err.message, 'text-rose-400');
+        }
+      }
+      if (attempts === 0) throw new Error('Barcha Gemini API kalitlarning limiti tugagan.');
+      throw new Error('Hech bir Gemini API kalit orqali kod olib bo\'lmadi.');
+    }
+
+    async function enableGitHubPagesMain(username, repoName, token) {
+      const pagesUrlApi = 'https://api.github.com/repos/' + username + '/' + repoName + '/pages';
+      const headers = {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      const body = JSON.stringify({ source: { branch: 'main', path: '/' } });
+
+      try {
+        let res = await fetch(pagesUrlApi, { method: 'POST', headers, body });
+        if (res.status === 409) {
+          res = await fetch(pagesUrlApi, { method: 'PUT', headers, body });
+        }
+        const liveUrl = 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/';
+        if (res.ok || res.status === 201 || res.status === 204) {
+          logConsole('✅ GitHub Pages: None → main (/) avtomatik yoqildi!', 'text-emerald-400 font-bold');
+          logConsole('🌐 Live sayt: ' + liveUrl, 'text-electric-400');
+          return { ok: true, pagesUrl: liveUrl };
+        }
+        const err = await res.json().catch(() => ({}));
+        logConsole('⚠️ GitHub Pages sozlanmadi (' + res.status + '): ' + (err.message || 'Noma\'lum xato'), 'text-amber-300');
+        return { ok: false, pagesUrl: liveUrl, error: err.message || ('HTTP ' + res.status) };
+      } catch (err) {
+        return { ok: false, pagesUrl: 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/', error: err.message };
+      }
+    }
+
+    async function pushToGitHub(repoName, htmlCode) {
+      const { token, username } = state.github;
+      if (!token || !username) return { ok: false, skipped: true, reason: 'GitHub token yoki Username kiritilmagan' };
+      const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+      let repoUrl = 'https://github.com/' + username + '/' + repoName;
+      let pagesUrl = 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/';
+      try {
+        const checkRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName, { headers });
+        if (checkRes.status === 404) {
+          logConsole('GitHub da "' + repoName + '" reposi yaratilmoqda...', 'text-electric-400');
+          const createRes = await fetch('https://api.github.com/user/repos', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ name: repoName, description: 'Shaxsiy Agent yaratgan sayt', private: false, auto_init: true })
+          });
+          if (!createRes.ok) {
+            const err = await createRes.json().catch(() => ({}));
+            return { ok: false, error: err.message || 'Repo yaratib bo\'lmadi (' + createRes.status + ')' };
+          }
+          const created = await createRes.json();
+          repoUrl = created.html_url || repoUrl;
+          await new Promise((r) => setTimeout(r, 1200));
+        }
+
+        let sha;
+        const fileCheck = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html?ref=main', { headers });
+        if (fileCheck.ok) {
+          const fcJson = await fileCheck.json();
+          sha = fcJson.sha;
+        }
+
+        const base64Content = btoa(unescape(encodeURIComponent(htmlCode)));
+        const putBody = { message: 'Shaxsiy Agent: sayt yangilandi (main)', content: base64Content, branch: 'main' };
+        if (sha) putBody.sha = sha;
+
+        const putRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html', {
+          method: 'PUT', headers, body: JSON.stringify(putBody)
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          return { ok: false, error: err.message || 'Push xatoligi (' + putRes.status + ')' };
+        }
+
+        logConsole('GitHub Pages branch "None" → "main (/)" qilinmoqda...', 'text-electric-400');
+        const pagesRes = await enableGitHubPagesMain(username, repoName, token);
+        pagesUrl = pagesRes.pagesUrl || pagesUrl;
+
+        state.stats.totalPushes = (state.stats.totalPushes || 0) + 1;
         saveUserData();
         updateStatsUI();
-        showToast('Telegram bot sozlamalari saqlandi!', 'success');
-      });
+        return { ok: true, url: repoUrl, pagesUrl, pagesEnabled: pagesRes.ok };
+      } catch (err) {
+        return { ok: false, error: err.message };
+      }
+    }
 
-      $('tg-test-btn').addEventListener('click', async function () {
-        state.telegram.botName = $('tg-bot-name').value.trim();
-        state.telegram.botToken = $('tg-bot-token').value.trim();
-        state.telegram.chatId = $('tg-chat-id').value.trim();
-        if (!state.telegram.botToken || !state.telegram.chatId) {
-          showToast('Bot Token va Chat ID kiriting!', 'warn');
-          return;
+    function openPreviewModal(title, subtitle, code) {
+      state.modalCode = code;
+      $('modal-title').textContent = title || 'Sayt ko\'rinishi';
+      $('modal-subtitle').textContent = subtitle || 'index.html • main';
+      $('preview-iframe').classList.remove('hidden');
+      $('preview-code-area').classList.add('hidden');
+      $('modal-toggle-view').textContent = 'Kodni ko\'rish';
+      $('preview-iframe').srcdoc = code;
+      $('preview-code-area').value = code;
+      $('preview-modal').classList.remove('hidden');
+    }
+    $('modal-close-btn').addEventListener('click', () => $('preview-modal').classList.add('hidden'));
+    $('modal-toggle-view').addEventListener('click', () => {
+      const showingCode = $('preview-iframe').classList.contains('hidden');
+      $('preview-iframe').classList.toggle('hidden', !showingCode);
+      $('preview-code-area').classList.toggle('hidden', showingCode);
+      $('modal-toggle-view').textContent = showingCode ? 'Kodni ko\'rish' : 'Saytni ko\'rish';
+    });
+    $('modal-copy-btn').addEventListener('click', () => {
+      const ta = $('preview-code-area');
+      const wasHidden = ta.classList.contains('hidden');
+      if (wasHidden) ta.classList.remove('hidden');
+      ta.select();
+      document.execCommand('copy');
+      if (wasHidden) ta.classList.add('hidden');
+      showToast('HTML kod nusxalandi!', 'success');
+    });
+    $('modal-download-btn').addEventListener('click', () => {
+      const blob = new Blob([state.modalCode], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('index.html yuklab olindi', 'success');
+    });
+
+    // BUILD PIPELINE: 01 Nom -> 02 Kod -> 03 Sifat -> 04 GitHub joylash -> 05 Tayyor!
+    $('build-btn').addEventListener('click', async () => {
+      if (state.isBuilding) return;
+      const prompt = $('site-prompt').value.trim();
+      if (!prompt) { showToast('Iltimos, qanday sayt yaratishni yozing!', 'warn'); return; }
+
+      const rawName = $('project-name').value.trim();
+      const displayName = rawName || prompt.slice(0, 36);
+      const repoName = slugify(rawName || ('agent-site-' + Date.now().toString().slice(-5)));
+
+      state.isBuilding = true;
+      $('build-btn').disabled = true;
+      $('build-console').innerHTML = '';
+      $('build-status-dot').className = 'w-2 h-2 rounded-full bg-electric-500 animate-ping';
+
+      const startMs = Date.now();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        $('build-timer').textContent = ((Date.now() - startMs) / 1000).toFixed(1) + 's';
+      }, 100);
+
+      try {
+        setProgress(20, 1, []);
+        logConsole('[01 Nom] Loyiha va repo nomi aniqlandi: "' + displayName + '" (' + repoName + ')', 'text-white');
+        await sendTelegramMessage('🚀 *01 — Nom*\nLoyiha: ' + displayName + '\nRepo: `' + repoName + '`\nBranch: `main`');
+
+        setProgress(40, 2, [1]);
+        const activeModel = getActiveModelId();
+        logConsole('[02 Kod] Model "' + activeModel + '" orqali veb-sayt kodi yaratilmoqda...', 'text-electric-400');
+        const { code, keyIndex, model } = await generateWebsiteWithFailover(prompt);
+
+        setProgress(60, 3, [1, 2]);
+        logConsole('[03 Sifat] Kod sifati va to\'liqligi tekshirilmoqda...', 'text-cyan-300');
+        const hasHtml = /<html[\s>]/i.test(code) || /<!DOCTYPE/i.test(code);
+        const codeSizeKb = (new Blob([code]).size / 1024).toFixed(1);
+        logConsole(
+          hasHtml
+            ? '✅ [03 Sifat] Kod sifati tasdiqlandi (' + codeSizeKb + ' KB, Model: ' + model + ', Key #' + keyIndex + ').'
+            : '⚠️ [03 Sifat] Qisman HTML (' + codeSizeKb + ' KB), davom etilmoqda...',
+          hasHtml ? 'text-emerald-400' : 'text-amber-300'
+        );
+        await sendTelegramMessage('🔍 *03 — Sifat*\nHajmi: ' + codeSizeKb + ' KB\nModel: `' + model + '`\nAPI Key: #' + keyIndex);
+
+        state.lastGenerated = { name: displayName, repoName, code };
+        $('preview-last-btn').classList.remove('hidden');
+
+        setProgress(80, 4, [1, 2, 3]);
+        logConsole('[04 GitHub joylash] "' + repoName + '" (main branch) ga yuklanmoqda...', 'text-electric-400');
+        const ghRes = await pushToGitHub(repoName, code);
+        let finalUrl = '';
+        let finalPagesUrl = '';
+        if (ghRes.ok) {
+          finalUrl = ghRes.url;
+          finalPagesUrl = ghRes.pagesUrl;
+          logConsole('✅ [04 GitHub joylash] Repo yuklandi: ' + finalUrl, 'text-emerald-400');
+          showToast('GitHub (main) ga yuklandi va Pages yoqildi!', 'success');
+          await sendTelegramMessage(
+            '📦 *04 — GitHub joylash*\nRepo: ' + finalUrl +
+            '\nPages: `None → main (/)`' +
+            '\nLive sayt: ' + finalPagesUrl
+          );
+        } else if (ghRes.skipped) {
+          logConsole('ℹ️ [04 GitHub joylash] O\'tkazib yuborildi: ' + ghRes.reason, 'text-amber-300');
+        } else {
+          logConsole('⚠️ [04 GitHub joylash] Xatolik: ' + ghRes.error, 'text-rose-400');
+          showToast('GitHub xatoligi: ' + ghRes.error, 'error');
         }
+
+        setProgress(100, 5, [1, 2, 3, 4]);
+        const now = new Date();
+        const dateText = now.toLocaleString('uz-UZ');
+        state.history.push({
+          id: String(Date.now()),
+          name: displayName,
+          repoName,
+          prompt,
+          code,
+          branch: 'main',
+          keyIndex,
+          model,
+          githubUrl: finalUrl,
+          pagesUrl: finalPagesUrl,
+          createdAt: now.toISOString(),
+          dateText
+        });
+        await saveUserData();
+        renderHistory();
+
+        await sendTelegramMessage(
+          '✅ *05 — Tayyor!*\nNomi: ' + displayName +
+          '\nVaqt: ' + dateText +
+          '\nModel: `' + model + '`\nAPI Key: #' + keyIndex +
+          '\nBranch: `main` (Pages: `main /`)' +
+          (finalUrl ? '\nRepo: ' + finalUrl : '') +
+          (finalPagesUrl ? '\nLive sayt: ' + finalPagesUrl : '')
+        );
+        setProgress(100, 0, [1, 2, 3, 4, 5]);
+        logConsole('🎉 [05 Tayyor!] Barcha bosqichlar muvaffaqiyatli yakunlandi!', 'text-emerald-400 font-bold');
+        showToast('Veb-sayt muvaffaqiyatli yaratildi!', 'success');
+        openPreviewModal(displayName, repoName + ' • main', code);
+      } catch (err) {
+        logConsole('❌ Xatolik: ' + err.message, 'text-rose-400 font-bold');
+        showToast(err.message, 'error');
+        await sendTelegramMessage('❌ *Xatolik:* ' + err.message);
+      } finally {
+        clearInterval(timerInterval);
+        state.isBuilding = false;
+        $('build-btn').disabled = false;
+        $('build-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+      }
+    });
+
+    $('preview-last-btn').addEventListener('click', () => {
+      if (state.lastGenerated) openPreviewModal(state.lastGenerated.name, state.lastGenerated.repoName + ' • main', state.lastGenerated.code);
+    });
+
+    // Bulk API Keys
+    $('add-keys-btn').addEventListener('click', () => {
+      const raw = $('bulk-keys-input').value.trim();
+      if (!raw) { showToast('Kamida 1 ta API kalit kiriting', 'warn'); return; }
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 10);
+      if (!lines.length) { showToast('Yaroqli API kalit topilmadi', 'warn'); return; }
+      const existing = new Set(state.geminiKeys.map((k) => k.key));
+      let added = 0;
+      lines.forEach((key) => {
+        if (!existing.has(key)) {
+          state.geminiKeys.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), key, status: 'active', requests: 0, lastError: '' });
+          added++;
+        }
+      });
+      $('bulk-keys-input').value = '';
+      saveUserData();
+      renderKeys();
+      showToast(added + ' ta yangi Gemini API kalit qo\'shildi!', 'success');
+    });
+
+    $('reset-all-keys-btn').addEventListener('click', () => {
+      state.geminiKeys.forEach((k) => { k.status = 'active'; k.lastError = ''; });
+      saveUserData();
+      renderKeys();
+      showToast('Barcha kalitlar Faol holatga tiklandi', 'success');
+    });
+    $('quick-backup-keys-btn').addEventListener('click', () => $('export-file-btn').click());
+
+    // GitHub
+    $('github-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.github.token = $('gh-token').value.trim();
+      state.github.username = $('gh-username').value.trim();
+      saveUserData();
+      showToast('GitHub sozlamalari saqlandi (Pages: None → main /)', 'success');
+    });
+
+    $('gh-check-btn').addEventListener('click', async () => {
+      const token = $('gh-token').value.trim();
+      const box = $('gh-status-box');
+      if (!token) { showToast('Avval GitHub Token kiriting', 'warn'); return; }
+      box.classList.remove('hidden');
+      box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-electric-500/10 border-electric-500/30 text-electric-400';
+      box.textContent = 'GitHub bilan ulanish tekshirilmoqda...';
+      try {
+        const res = await fetch('https://api.github.com/user', {
+          headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        $('gh-username').value = data.login || $('gh-username').value;
+        state.github.token = token;
+        state.github.username = data.login || $('gh-username').value;
         saveUserData();
-        const res = await sendTelegramMessage('✅ Test xabar! Shaxsiy Agent muvaffaqiyatli ulandi.');
-        if (res.ok) showToast('Test xabar Telegramga yuborildi!', 'success');
-        else showToast('Telegram xatosi: ' + res.error, 'error');
-      });
+        box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
+        box.textContent = '✅ Ulandi! Foydalanuvchi: @' + data.login + ' (Pages: None → main /)';
+        showToast('GitHub ulandi: @' + data.login, 'success');
+      } catch (err) {
+        box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-rose-500/15 border-rose-500/35 text-rose-300';
+        box.textContent = '❌ Ulanib bo\'lmadi: ' + err.message + '. Tokenni tekshiring.';
+      }
+    });
 
-      // Sync Export / Import
-      function getExportJson() {
-        return JSON.stringify({
-          app: 'Shaxsiy Agent',
-          login: currentLogin,
-          exportedAt: new Date().toISOString(),
-          data: {
-            geminiKeys: state.geminiKeys,
-            selectedModel: state.selectedModel,
-            github: state.github,
-            telegram: state.telegram,
-            stats: state.stats,
-            history: state.history
+    // Telegram
+    $('telegram-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.telegram.botName = $('tg-bot-name').value.trim();
+      state.telegram.botToken = $('tg-bot-token').value.trim();
+      state.telegram.chatId = $('tg-chat-id').value.trim();
+      saveUserData();
+      updateStatsUI();
+      showToast('Telegram bot sozlamalari saqlandi!', 'success');
+    });
+
+    $('tg-test-btn').addEventListener('click', async () => {
+      state.telegram.botName = $('tg-bot-name').value.trim();
+      state.telegram.botToken = $('tg-bot-token').value.trim();
+      state.telegram.chatId = $('tg-chat-id').value.trim();
+      if (!state.telegram.botToken || !state.telegram.chatId) {
+        showToast('Bot Token va Chat ID kiriting!', 'warn');
+        return;
+      }
+      saveUserData();
+      const res = await sendTelegramMessage('✅ Test xabar! Shaxsiy Agent muvaffaqiyatli ulandi.');
+      if (res.ok) showToast('Test xabar Telegramga yuborildi!', 'success');
+      else showToast('Telegram xatosi: ' + res.error, 'error');
+    });
+
+    // Backup Export / Import
+    function getExportJson() {
+      return JSON.stringify({
+        app: 'Shaxsiy Agent',
+        login: currentLogin,
+        exportedAt: new Date().toISOString(),
+        data: serializeStateData()
+      }, null, 2);
+    }
+    $('export-file-btn').addEventListener('click', () => {
+      const json = getExportJson();
+      $('sync-code-area').value = json;
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'shaxsiy-agent-' + currentLogin + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON fayl yuklab olindi!', 'success');
+    });
+    $('export-copy-btn').addEventListener('click', () => {
+      const json = getExportJson();
+      const ta = $('sync-code-area');
+      ta.value = json;
+      ta.select();
+      document.execCommand('copy');
+      showToast('Sinxron kod nusxalandi!', 'success');
+    });
+    function applyImportedData(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        const d = parsed.data || parsed;
+        applyStateData(d);
+        saveUserData();
+        showToast('Barcha ma\'lumotlar muvaffaqiyatli tiklandi!', 'success');
+      } catch (e) {
+        showToast('Noto\'g\'ri sinxron kod yoki JSON fayl!', 'error');
+      }
+    }
+    $('import-code-btn').addEventListener('click', () => {
+      const raw = $('sync-code-area').value.trim();
+      if (!raw) { showToast('Avval sinxron kodni joylang', 'warn'); return; }
+      applyImportedData(raw);
+    });
+    $('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => applyImportedData(ev.target.result);
+      reader.readAsText(file);
+    });
+
+    // Boot
+    populateModelSelects();
+    bindModelSelectors();
+    initCloud().then(async () => {
+      const rawSession = safeGet(SESSION_KEY);
+      if (!rawSession) return;
+      try {
+        const session = JSON.parse(rawSession);
+        if (session && session.login && session.passwordHash) {
+          const res = await authenticateUser(session.login, session.passwordHash, true);
+          if (res.ok) {
+            currentLogin = session.login;
+            currentPasswordHash = session.passwordHash;
+            enterApp(session.login, res.data);
           }
-        }, null, 2);
-      }
-      $('export-file-btn').addEventListener('click', function () {
-        const json = getExportJson();
-        $('sync-code-area').value = json;
-        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'shaxsiy-agent-' + currentLogin + '.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('JSON fayl yuklab olindi!', 'success');
-      });
-      $('export-copy-btn').addEventListener('click', function () {
-        const json = getExportJson();
-        const ta = $('sync-code-area');
-        ta.value = json;
-        ta.select();
-        document.execCommand('copy');
-        showToast('Sinxron kod nusxalandi!', 'success');
-      });
-      function applyImportedData(rawText) {
-        try {
-          const parsed = JSON.parse(rawText);
-          const d = parsed.data || parsed;
-          if (Array.isArray(d.geminiKeys)) state.geminiKeys = d.geminiKeys;
-          if (d.selectedModel) state.selectedModel = d.selectedModel;
-          if (d.github) state.github = d.github;
-          if (d.telegram) state.telegram = d.telegram;
-          if (d.stats) state.stats = d.stats;
-          if (Array.isArray(d.history)) state.history = d.history;
-          saveUserData();
-          loadUserData(currentLogin);
-          showToast('Barcha ma\'lumotlar muvaffaqiyatli tiklandi!', 'success');
-        } catch (e) {
-          showToast('Noto\'g\'ri sinxron kod yoki JSON fayl!', 'error');
         }
+      } catch (e) {
+        safeRemove(SESSION_KEY);
       }
-      $('import-code-btn').addEventListener('click', function () {
-        const raw = $('sync-code-area').value.trim();
-        if (!raw) { showToast('Avval sinxron kodni joylang', 'warn'); return; }
-        applyImportedData(raw);
-      });
-      $('import-file-input').addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) { applyImportedData(ev.target.result); };
-        reader.readAsText(file);
-      });
-
-      // Init
-      populateModelSelects();
-      bindModelSelectors();
-      const savedSession = safeGet(SESSION_KEY);
-      if (savedSession) {
-        enterApp(savedSession);
-      }
-    })();
+    });
   </script>
 </body>
 </html>
