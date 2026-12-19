@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shaxsiy Agent — AI Veb-Sayt Quruvchi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -15,152 +15,147 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            obsidian: '#050810',
-            surface: '#0b1120',
+            obsidian: '#050811',
+            surface: '#0a1224',
             electric: {
               400: '#38bdf8',
-              500: '#00a8ff',
-              600: '#2563eb',
-              cyan: '#00d2ff',
+              500: '#00b4ff',
+              600: '#2563eb'
             }
           }
         }
       }
-    }
+    };
   </script>
   <style>
     * { box-sizing: border-box; }
     body {
-      background-color: #050810;
+      margin: 0;
+      background-color: #050811;
       color: #f8fafc;
       font-family: 'Inter', sans-serif;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.16), transparent 38%),
-        radial-gradient(circle at 85% 10%, rgba(0, 168, 255, 0.12), transparent 34%),
-        radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.08), transparent 40%);
+        radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(0, 180, 255, 0.14), transparent 32%),
+        radial-gradient(circle at 50% 92%, rgba(0, 180, 255, 0.08), transparent 40%);
       min-height: 100vh;
     }
     .glass {
-      background: rgba(11, 17, 32, 0.72);
+      background: rgba(10, 18, 36, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 168, 255, 0.18);
+      border: 1px solid rgba(0, 180, 255, 0.18);
     }
     .glass-strong {
-      background: rgba(11, 17, 32, 0.88);
+      background: rgba(10, 18, 36, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(0, 168, 255, 0.28);
+      border: 1px solid rgba(0, 180, 255, 0.28);
     }
     .glow-blue {
-      box-shadow: 0 0 26px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 28px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     .glow-hover:hover {
-      border-color: rgba(0, 168, 255, 0.55);
-      box-shadow: 0 0 28px rgba(0, 168, 255, 0.2);
+      border-color: rgba(0, 180, 255, 0.55);
+      box-shadow: 0 0 24px rgba(0, 180, 255, 0.2);
     }
     .text-gradient {
-      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 48%, #00a8ff 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 46%, #00b4ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb 0%, #00a8ff 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #00b4ff 100%);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(0, 168, 255, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 180, 255, 0.34);
       transition: all 0.2s ease;
     }
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 10px 30px rgba(0, 168, 255, 0.48);
+      box-shadow: 0 10px 30px rgba(0, 180, 255, 0.5);
     }
     .btn-primary:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #050810; }
-    ::-webkit-scrollbar-thumb { background: rgba(0, 168, 255, 0.35); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 168, 255, 0.65); }
-    @keyframes pulse-border {
-      0%, 100% { border-color: rgba(37, 99, 235, 0.35); }
-      50% { border-color: rgba(0, 168, 255, 0.9); }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 180, 255, 0.35); border-radius: 999px; }
+    @keyframes pulseBorder {
+      0%, 100% { border-color: rgba(37, 99, 235, 0.4); }
+      50% { border-color: rgba(0, 180, 255, 0.95); }
     }
-    .active-step {
-      animation: pulse-border 1.5s infinite;
-    }
+    .active-step { animation: pulseBorder 1.3s infinite; }
     @keyframes slideUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-in { animation: slideUp 0.28s ease-out forwards; }
+    .animate-in { animation: slideUp 0.25s ease-out forwards; }
   </style>
 </head>
 <body class="antialiased overflow-x-hidden">
 
-  <!-- Toast xabarnomalar -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+  <!-- Toast notifications -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
 
-  <!-- LOGIN / AKKAUNT EKRANI (Firebase'siz, localStorage + SHA-256) -->
+  <!-- LOGIN / PAROL GATE (NO Firebase, NO Email, NO crypto.subtle) -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md glass-strong rounded-3xl p-6 sm:p-8 glow-blue animate-in">
       <div class="flex flex-col items-center text-center mb-7">
         <div class="w-14 h-14 rounded-2xl btn-primary flex items-center justify-center mb-4">
           <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-gradient">Shaxsiy Agent</h1>
         <p class="text-sm text-slate-400 mt-2">
-          <span class="text-electric-500 font-medium">Login va Parol</span> orqali kiring. Yangi login kiritsangiz, akkaunt avtomatik ochiladi.
+          <span class="text-electric-400 font-medium">Login va Parol</span> bilan kiring. Mavjud bo'lsa — darhol ochiladi, yangi bo'lsa — avtomatik yaratiladi.
         </p>
       </div>
 
-      <form id="auth-form" class="space-y-4">
+      <form id="auth-form" class="space-y-4" novalidate>
         <div>
-          <label for="auth-login" class="block text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider">Login (foydalanuvchi nomi)</label>
-          <input id="auth-login" type="text" required minlength="2" placeholder="masalan: jasur"
-            autocomplete="username"
-            class="w-full px-4 py-3 rounded-xl bg-obsidian/85 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition" />
+          <label for="auth-login" class="block text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider">Login</label>
+          <input id="auth-login" type="text" placeholder="masalan: jasur" autocomplete="username"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition" />
         </div>
         <div>
           <label for="auth-password" class="block text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider">Parol</label>
           <div class="relative">
-            <input id="auth-password" type="password" required minlength="4" placeholder="Kamida 4 ta belgi"
-              autocomplete="current-password"
-              class="w-full pl-4 pr-11 py-3 rounded-xl bg-obsidian/85 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition" />
+            <input id="auth-password" type="password" placeholder="Kamida 4 ta belgi" autocomplete="current-password"
+              class="w-full pl-4 pr-11 py-3 rounded-xl bg-obsidian/90 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition" />
             <button type="button" id="toggle-password-btn" aria-label="Parolni ko'rish"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-electric-500 transition p-1">
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-electric-400 transition p-1">
               <svg id="eye-icon-show" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
               <svg id="eye-icon-hide" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
               </svg>
             </button>
           </div>
         </div>
-        <div id="auth-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></div>
+        <div id="auth-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/35 rounded-xl px-3.5 py-2.5"></div>
         <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-xl font-semibold text-sm btn-primary flex items-center justify-center gap-2">
           <span>Kirish / Akkaunt yaratish</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </button>
       </form>
 
       <div class="mt-6 pt-5 border-t border-electric-500/15 text-center text-xs text-slate-400 leading-relaxed">
-        🔒 <span class="text-emerald-400 font-medium">Firebase'siz</span> ishlaydi — parolingiz SHA-256 xesh ko'rinishida qurilmangizda saqlanadi.<br/>
-        Boshqa qurilmaga ko'chirish uchun ilova ichida <span class="text-electric-400 font-medium">Sinxronlash (Eksport/Import)</span> mavjud.
+        Firebase'siz, email'siz, tez va xavfsiz ishlaydi.<br />
+        Boshqa qurilmaga ko'chirish uchun <span class="text-electric-400 font-medium">Sinxronlash</span> bo'limi mavjud.
       </div>
     </div>
   </div>
 
-  <!-- ASOSIY ILOVA (APP SHELL) -->
+  <!-- MAIN APP SHELL -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col lg:flex-row">
 
     <!-- DESKTOP SIDEBAR -->
@@ -168,42 +163,42 @@
       <div class="p-6 flex items-center gap-3 border-b border-electric-500/15">
         <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <div class="min-w-0">
           <div class="font-bold text-base text-white truncate">Shaxsiy Agent</div>
           <div class="text-[11px] text-electric-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Lokal rejim
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Onlayn
           </div>
         </div>
       </div>
 
       <nav class="flex-1 p-4 space-y-1.5">
-        <button data-tab="agent" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <button type="button" data-tab="agent" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           <span>Agent (Quruvchi)</span>
         </button>
-        <button data-tab="gemini" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+        <button type="button" data-tab="gemini" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
           <span>Gemini API</span>
           <span id="sidebar-keys-badge" class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-electric-500/20 text-electric-400 font-mono">0</span>
         </button>
-        <button data-tab="github" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
-          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <button type="button" data-tab="github" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>
           <span>GitHub</span>
         </button>
-        <button data-tab="telegram" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <button type="button" data-tab="telegram" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
           <span>Telegram Bot</span>
         </button>
-        <button data-tab="history" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <button type="button" data-tab="history" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           <span>Tarix</span>
           <span id="sidebar-history-badge" class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono">0</span>
         </button>
-        <button data-tab="sync" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <button type="button" data-tab="sync" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
           <span>Sinxronlash</span>
         </button>
       </nav>
@@ -213,8 +208,8 @@
           <div class="text-[10px] text-slate-400 uppercase tracking-wider">Login</div>
           <div id="sidebar-user-login" class="text-xs text-white font-semibold truncate mt-0.5">-</div>
         </div>
-        <button id="logout-btn-desktop" class="w-full py-2.5 px-4 rounded-xl text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 transition flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        <button id="logout-btn-desktop" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
           <span>Chiqish</span>
         </button>
       </div>
@@ -225,7 +220,7 @@
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg btn-primary flex items-center justify-center">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <div>
@@ -233,7 +228,7 @@
           <div id="mobile-user-login" class="text-[10px] text-electric-400 truncate max-w-[160px]">-</div>
         </div>
       </div>
-      <button id="logout-btn-mobile" class="px-3 py-1.5 rounded-lg text-[11px] font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25">
+      <button id="logout-btn-mobile" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25">
         Chiqish
       </button>
     </header>
@@ -242,7 +237,7 @@
     <main class="flex-1 lg:pl-64 pb-24 lg:pb-10">
       <div class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
-        <!-- COUNT UP STATS BAR -->
+        <!-- COUNT UP KPI CARDS -->
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           <div class="glass rounded-2xl p-4 glow-hover transition">
             <div class="text-[11px] text-slate-400 font-medium">Yaratilgan saytlar</div>
@@ -271,7 +266,7 @@
           </div>
         </section>
 
-        <!-- TAB 1: AGENT -->
+        <!-- TAB 1: AGENT (QURUVCHI) -->
         <section id="tab-agent" class="tab-panel space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
@@ -297,20 +292,39 @@
                   class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition text-sm leading-relaxed resize-y"></textarea>
               </div>
 
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-9">
+                  <label for="agent-model-select" class="block text-xs font-medium text-slate-300 mb-1.5">Gemini Modeli (barcha seriyalar)</label>
+                  <select id="agent-model-select"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white focus:outline-none focus:border-electric-500 transition text-xs sm:text-sm font-mono"></select>
+                </div>
+                <div class="md:col-span-3">
+                  <button type="button" id="agent-refresh-models-btn" class="w-full py-3 px-4 rounded-xl text-xs font-semibold glass border border-electric-500/35 text-electric-400 hover:bg-electric-500/10 transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    <span>Modellarni yangilash</span>
+                  </button>
+                </div>
+                <div id="agent-custom-model-wrap" class="hidden md:col-span-12">
+                  <label for="agent-custom-model" class="block text-xs font-medium text-electric-400 mb-1.5">O'zingizning Model ID</label>
+                  <input id="agent-custom-model" type="text" placeholder="masalan: gemini-3.5-flash"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/40 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition text-xs sm:text-sm font-mono" />
+                </div>
+              </div>
+
               <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                <button id="build-btn" class="flex-1 py-3.5 px-6 rounded-xl font-semibold text-sm btn-primary flex items-center justify-center gap-2">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <button id="build-btn" type="button" class="flex-1 py-3.5 px-6 rounded-xl font-semibold text-sm btn-primary flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                   <span>Veb-sayt yaratish</span>
                 </button>
-                <button id="preview-last-btn" class="hidden py-3.5 px-5 rounded-xl font-semibold text-sm glass border border-electric-500/40 text-electric-400 hover:bg-electric-500/10 transition flex items-center justify-center gap-2">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <button id="preview-last-btn" type="button" class="hidden py-3.5 px-5 rounded-xl font-semibold text-sm glass border border-electric-500/40 text-electric-400 hover:bg-electric-500/10 transition flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                   <span>Oxirgi saytni ko'rish</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- JONLI PROGRESS & COUNT-UP -->
+          <!-- JONLI JARAYON KUZATUVI -->
           <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
@@ -319,15 +333,15 @@
               </h3>
               <div class="flex items-center gap-3">
                 <span id="build-timer" class="text-xs font-mono text-slate-400">0.0s</span>
-                <span id="build-progress-pct" class="text-sm font-mono font-bold text-electric-500">0%</span>
+                <span id="build-progress-pct" class="text-sm font-mono font-bold text-electric-400">0%</span>
               </div>
             </div>
 
             <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-electric-500/20">
-              <div id="build-progress-bar" class="h-full w-0 bg-gradient-to-r from-blue-600 via-electric-500 to-electric-cyan transition-all duration-500"></div>
+              <div id="build-progress-bar" class="h-full w-0 bg-gradient-to-r from-blue-600 via-electric-500 to-sky-300 transition-all duration-500"></div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5" id="steps-grid">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="steps-grid">
               <div data-step="1" class="step-card p-3 rounded-xl bg-obsidian/70 border border-electric-500/15 text-xs">
                 <div class="font-mono text-[10px] text-slate-500">01</div>
                 <div class="font-semibold text-slate-300 mt-0.5">Nom</div>
@@ -344,7 +358,7 @@
                 <div class="font-mono text-[10px] text-slate-500">04</div>
                 <div class="font-semibold text-slate-300 mt-0.5">GitHub joylash</div>
               </div>
-              <div data-step="5" class="step-card p-3 rounded-xl bg-obsidian/70 border border-electric-500/15 text-xs">
+              <div data-step="5" class="step-card p-3 rounded-xl bg-obsidian/70 border border-electric-500/15 text-xs col-span-2 sm:col-span-1">
                 <div class="font-mono text-[10px] text-slate-500">05</div>
                 <div class="font-semibold text-slate-300 mt-0.5">Tayyor!</div>
               </div>
@@ -356,19 +370,41 @@
           </div>
         </section>
 
-        <!-- TAB 2: GEMINI API KEYS -->
+        <!-- TAB 2: GEMINI API -->
         <section id="tab-gemini" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue">
             <h2 class="text-xl sm:text-2xl font-bold text-gradient">Gemini API Keylar (Avto-Rotatsiya)</h2>
             <p class="text-xs sm:text-sm text-slate-400 mt-1">10 ta yoki undan ko'p API kalit qo'shishingiz mumkin. 1-kalit limiti tugasa (429 / xatolik), agent avtomatik keyingisiga o'tib ketadi.</p>
 
-            <div class="mt-5 space-y-3">
-              <label for="bulk-keys-input" class="block text-xs font-medium text-slate-300">API kalitlarni qo'shish (har bir qatorda 1 ta kalit)</label>
-              <textarea id="bulk-keys-input" rows="4" placeholder="AIzaSy...&#10;AIzaSy...&#10;AIzaSy..."
-                class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition font-mono text-xs"></textarea>
+            <div class="mt-5 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-9">
+                  <label for="api-model-select" class="block text-xs font-medium text-slate-300 mb-1.5">Standart faol Gemini Modeli</label>
+                  <select id="api-model-select"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white focus:outline-none focus:border-electric-500 transition text-xs sm:text-sm font-mono"></select>
+                </div>
+                <div class="md:col-span-3">
+                  <button type="button" id="api-refresh-models-btn" class="w-full py-3 px-4 rounded-xl text-xs font-semibold glass border border-electric-500/35 text-electric-400 hover:bg-electric-500/10 transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    <span>Modellarni yangilash</span>
+                  </button>
+                </div>
+                <div id="api-custom-model-wrap" class="hidden md:col-span-12">
+                  <label for="api-custom-model" class="block text-xs font-medium text-electric-400 mb-1.5">O'zingizning Model ID</label>
+                  <input id="api-custom-model" type="text" placeholder="masalan: gemini-3.5-flash"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/40 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition text-xs sm:text-sm font-mono" />
+                </div>
+              </div>
+
+              <div>
+                <label for="bulk-keys-input" class="block text-xs font-medium text-slate-300 mb-1.5">API kalitlarni qo'shish (1 ta yoki bir nechta — har qatorda 1 ta kalit)</label>
+                <textarea id="bulk-keys-input" rows="4" placeholder="AIzaSy...&#10;AIzaSy...&#10;AIzaSy..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition font-mono text-xs"></textarea>
+              </div>
               <div class="flex flex-wrap gap-3">
-                <button id="add-keys-btn" class="py-2.5 px-5 rounded-xl font-semibold text-sm btn-primary">Kalitlarni qo'shish</button>
-                <button id="reset-all-keys-btn" class="py-2.5 px-5 rounded-xl font-semibold text-xs glass border border-electric-500/30 text-electric-400 hover:bg-electric-500/10 transition">Barcha statuslarni tiklash (Faol)</button>
+                <button id="add-keys-btn" type="button" class="py-2.5 px-5 rounded-xl font-semibold text-sm btn-primary">Kalitlarni qo'shish</button>
+                <button id="reset-all-keys-btn" type="button" class="py-2.5 px-5 rounded-xl font-semibold text-xs glass border border-electric-500/30 text-electric-400 hover:bg-electric-500/10 transition">Barchasini faollashtirish</button>
+                <button id="quick-backup-keys-btn" type="button" class="py-2.5 px-5 rounded-xl font-semibold text-xs glass border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/10 transition">Zaxira nusxa (JSON)</button>
               </div>
             </div>
           </div>
@@ -390,7 +426,7 @@
             <div class="flex items-start justify-between gap-3 mb-5">
               <div>
                 <h2 class="text-xl sm:text-2xl font-bold text-gradient">GitHub Sozlamalari</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt yaratilganda kod avtomatik ravishda GitHub akkauntingizga yuklanadi.</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt yaratilganda kod avtomatik ravishda GitHub akkauntingizning <strong>main</strong> branchiga yuklanadi.</p>
               </div>
               <span class="shrink-0 text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 Branch: main
@@ -424,7 +460,7 @@
         <section id="tab-telegram" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue max-w-2xl">
             <h2 class="text-xl sm:text-2xl font-bold text-gradient">Telegram Bot Sozlamalari</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt boshlanishidan oxirigacha barcha jarayonlar Telegram botingizga real vaqtda yuborib boriladi.</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt boshlanishidan oxirigacha (01 Nom → 05 Tayyor!) barcha jarayonlar Telegram botingizga real vaqtda yuboriladi.</p>
 
             <form id="telegram-form" class="space-y-4 mt-5">
               <div>
@@ -452,14 +488,12 @@
           </div>
         </section>
 
-        <!-- TAB 5: HISTORY -->
+        <!-- TAB 5: TARIX -->
         <section id="tab-history" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7">
-            <div class="flex items-center justify-between mb-5">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-gradient">Yaratilgan Saytlar Tarixi</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Barcha saytlaringiz soati, havolasi (silka) va kodi bilan shu yerda saqlanadi.</p>
-              </div>
+            <div class="mb-5">
+              <h2 class="text-xl sm:text-2xl font-bold text-gradient">Yaratilgan Saytlar Tarixi</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Barcha saytlaringiz soati, havolasi, modeli, API kaliti va kodi bilan shu yerda saqlanadi.</p>
             </div>
             <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="col-span-full text-center py-10 text-sm text-slate-500">Hozircha yaratilgan saytlar tarixi bo'sh.</div>
@@ -467,26 +501,24 @@
           </div>
         </section>
 
-        <!-- TAB 6: SINXRONLASH (EKSPORT / IMPORT) -->
+        <!-- TAB 6: SINXRONLASH -->
         <section id="tab-sync" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue max-w-3xl">
             <h2 class="text-xl sm:text-2xl font-bold text-gradient">Qurilmalararo Sinxronlash</h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              Firebase'siz ishlagani uchun ma'lumotlar qurilmangiz xotirasida (<code class="text-electric-400">localStorage</code>) saqlanadi. Boshqa qurilmaga (telefon yoki noutbuk) o'tishda <strong>Eksport / Import</strong> orqali 1 soniyada barcha API kalitlar, GitHub, Telegram bot va Tarixni ko'chirishingiz mumkin.
+              Telefon va noutbuk o'rtasida barcha API kalitlar, GitHub, Telegram bot, tanlangan model va Tarixni 1 bosishda ko'chirish uchun <strong>Eksport / Import</strong> dan foydalaning.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-              <!-- Eksport -->
               <div class="p-5 rounded-2xl bg-obsidian/75 border border-electric-500/25 space-y-3">
                 <h3 class="font-bold text-sm text-white">1. Eksport (Nusxa olish)</h3>
-                <p class="text-xs text-slate-400">Akkauntingizdagi barcha ma'lumotlarni JSON fayl qilib yuklab oling yoki sinxron kodini nusxalang.</p>
+                <p class="text-xs text-slate-400">Akkauntingizdagi barcha ma'lumotlarni JSON fayl qilib yuklab oling yoki sinxron kodni nusxalang.</p>
                 <div class="flex flex-col gap-2 pt-1">
-                  <button id="export-file-btn" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold btn-primary">JSON fayl qilib yuklab olish</button>
-                  <button id="export-copy-btn" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold glass border border-electric-500/35 text-electric-400 hover:bg-electric-500/10 transition">Sinxron kodni nusxalash</button>
+                  <button id="export-file-btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold btn-primary">JSON fayl qilib yuklab olish</button>
+                  <button id="export-copy-btn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold glass border border-electric-500/35 text-electric-400 hover:bg-electric-500/10 transition">Sinxron kodni nusxalash</button>
                 </div>
               </div>
 
-              <!-- Import -->
               <div class="p-5 rounded-2xl bg-obsidian/75 border border-electric-500/25 space-y-3">
                 <h3 class="font-bold text-sm text-white">2. Import (Tiklash)</h3>
                 <p class="text-xs text-slate-400">Boshqa qurilmadan olingan JSON faylni tanlang yoki sinxron kodni quyiga joylang.</p>
@@ -501,7 +533,7 @@
               <label for="sync-code-area" class="block text-xs font-medium text-slate-300">Sinxron kod (Eksport/Import uchun)</label>
               <textarea id="sync-code-area" rows="4" placeholder="Bu yerga boshqa qurilmadan nusxalangan sinxron kodni joylang..."
                 class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-electric-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 transition font-mono text-[11px]"></textarea>
-              <button id="import-code-btn" class="py-2.5 px-5 rounded-xl font-semibold text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition">
+              <button id="import-code-btn" type="button" class="py-2.5 px-5 rounded-xl font-semibold text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition">
                 Kodni import qilib tiklash
               </button>
             </div>
@@ -513,35 +545,35 @@
 
     <!-- MOBILE BOTTOM NAV -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-strong border-t border-electric-500/25 px-1.5 py-2 grid grid-cols-6 gap-0.5">
-      <button data-tab="agent" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <button type="button" data-tab="agent" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
         <span>Agent</span>
       </button>
-      <button data-tab="gemini" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+      <button type="button" data-tab="gemini" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
         <span>API</span>
       </button>
-      <button data-tab="github" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <svg class="w-4 h-4 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      <button type="button" data-tab="github" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-4 h-4 mb-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>
         <span>Git</span>
       </button>
-      <button data-tab="telegram" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <button type="button" data-tab="telegram" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
         <span>Bot</span>
       </button>
-      <button data-tab="history" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <button type="button" data-tab="history" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         <span>Tarix</span>
       </button>
-      <button data-tab="sync" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      <button type="button" data-tab="sync" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
         <span>Sinx</span>
       </button>
     </nav>
   </div>
 
   <!-- PREVIEW & CODE MODAL -->
-  <div id="preview-modal" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+  <div id="preview-modal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
     <div class="w-full max-w-6xl h-[92vh] glass-strong rounded-3xl flex flex-col overflow-hidden border border-electric-500/35">
       <div class="px-4 sm:px-6 py-3.5 border-b border-electric-500/20 flex flex-wrap items-center justify-between gap-2">
         <div class="min-w-0">
@@ -549,11 +581,11 @@
           <div id="modal-subtitle" class="text-[11px] text-slate-400 font-mono truncate">index.html • main</div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="modal-toggle-view" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-electric-500/20 text-electric-400 border border-electric-500/30 hover:bg-electric-500/30 transition">Kodni ko'rish</button>
-          <button id="modal-copy-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Nusxalash</button>
-          <button id="modal-download-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">Yuklab olish</button>
-          <button id="modal-close-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <button id="modal-toggle-view" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-electric-500/20 text-electric-400 border border-electric-500/30 hover:bg-electric-500/30 transition">Kodni ko'rish</button>
+          <button id="modal-copy-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Nusxalash</button>
+          <button id="modal-download-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">Yuklab olish</button>
+          <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
       </div>
@@ -564,813 +596,1027 @@
     </div>
   </div>
 
-  <!-- TO'LIQ FIREBASE'SIZ LOCALSTORAGE ILOVA MANTIQI -->
   <script>
-    const USERS_KEY = 'shaxsiy_agent_users_v2';
-    const SESSION_KEY = 'shaxsiy_agent_session_v2';
-
-    let currentLogin = null;
-    let timerInterval = null;
-
-    const defaultState = () => ({
-      geminiKeys: [],
-      github: { token: '', username: '' },
-      telegram: { botName: '', botToken: '', chatId: '' },
-      stats: { totalPushes: 0, totalTelegram: 0, totalCalls: 0 },
-      history: []
-    });
-
-    let state = {
-      ...defaultState(),
-      lastGenerated: null,
-      isBuilding: false,
-      modalCode: ''
-    };
-
-    const $ = (id) => document.getElementById(id);
-
-    // SHA-256 xeshlash (parolni xavfsizroq saqlash uchun)
-    async function hashPassword(password) {
-      if (window.crypto && window.crypto.subtle) {
-        const enc = new TextEncoder().encode(password);
-        const buf = await window.crypto.subtle.digest('SHA-256', enc);
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      // Fallback (agar HTTPS bo'lmasa)
-      let hash = 0;
-      for (let i = 0; i < password.length; i++) {
-        hash = ((hash << 5) - hash) + password.charCodeAt(i);
-        hash |= 0;
-      }
-      return 'fb_' + Math.abs(hash).toString(16);
-    }
-
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
-      catch { return {}; }
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-
-    function getDataKey(login) {
-      return `shaxsiy_agent_data_${login.toLowerCase()}`;
-    }
-
-    function loadUserData(login) {
-      try {
-        const raw = localStorage.getItem(getDataKey(login));
-        const parsed = raw ? JSON.parse(raw) : {};
-        state.geminiKeys = Array.isArray(parsed.geminiKeys) ? parsed.geminiKeys : [];
-        state.github = parsed.github || { token: '', username: '' };
-        state.telegram = parsed.telegram || { botName: '', botToken: '', chatId: '' };
-        state.stats = parsed.stats || { totalPushes: 0, totalTelegram: 0, totalCalls: 0 };
-        state.history = Array.isArray(parsed.history) ? parsed.history : [];
-      } catch {
-        Object.assign(state, defaultState());
-      }
-      $('gh-token').value = state.github.token || '';
-      $('gh-username').value = state.github.username || '';
-      $('tg-bot-name').value = state.telegram.botName || '';
-      $('tg-bot-token').value = state.telegram.botToken || '';
-      $('tg-chat-id').value = state.telegram.chatId || '';
-      renderKeys();
-      renderHistory();
-      updateStatsUI();
-    }
-
-    function saveUserData() {
-      if (!currentLogin) return;
-      localStorage.setItem(getDataKey(currentLogin), JSON.stringify({
-        geminiKeys: state.geminiKeys,
-        github: state.github,
-        telegram: state.telegram,
-        stats: state.stats,
-        history: state.history
-      }));
-    }
-
-    function showToast(message, type = 'info') {
-      const colors = {
-        success: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-200',
-        error: 'bg-rose-500/20 border-rose-500/40 text-rose-200',
-        warn: 'bg-amber-500/20 border-amber-500/40 text-amber-200',
-        info: 'bg-electric-500/20 border-electric-500/40 text-blue-100'
-      };
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto glass-strong border rounded-xl px-4 py-3 text-xs font-medium shadow-lg animate-in ${colors[type] || colors.info}`;
-      el.textContent = message;
-      $('toast-container').appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateX(20px)';
-        el.style.transition = 'all 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 3600);
-    }
-
-    function animateCountUp(el, target) {
-      const current = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0;
-      if (current === target) { el.textContent = target; return; }
-      const duration = 600;
-      const startTime = performance.now();
-      function tick(now) {
-        const p = Math.min((now - startTime) / duration, 1);
-        el.textContent = Math.round(current + (target - current) * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    function updateStatsUI() {
-      const activeKeys = state.geminiKeys.filter(k => k.status === 'active').length;
-      animateCountUp($('stat-sites'), state.history.length);
-      animateCountUp($('stat-keys'), activeKeys);
-      $('stat-keys-total').textContent = state.geminiKeys.length;
-      animateCountUp($('stat-pushes'), state.stats.totalPushes || 0);
-      animateCountUp($('stat-telegram'), state.stats.totalTelegram || 0);
-      animateCountUp($('stat-calls'), state.stats.totalCalls || 0);
-      $('stat-bot-name').textContent = state.telegram.botName ? `Bot: ${state.telegram.botName}` : 'Bot: kiritilmagan';
-      $('sidebar-keys-badge').textContent = activeKeys;
-      $('sidebar-history-badge').textContent = state.history.length;
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      const target = $(`tab-${tabName}`);
-      if (target) target.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        btn.className = `nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
-          active ? 'bg-electric-600/25 text-white border border-electric-500/45 glow-blue' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
-        }`;
-      });
-
-      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition ${
-          active ? 'bg-electric-500/20 text-electric-400' : 'text-slate-400'
-        }`;
-      });
-    }
-
-    document.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    // Parol ko'rish/yashirish
-    $('toggle-password-btn').addEventListener('click', () => {
-      const inp = $('auth-password');
-      const isPass = inp.type === 'password';
-      inp.type = isPass ? 'text' : 'password';
-      $('eye-icon-show').classList.toggle('hidden', isPass);
-      $('eye-icon-hide').classList.toggle('hidden', !isPass);
-    });
-
-    // Login / Avto-akkaunt yaratish
-    $('auth-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const login = $('auth-login').value.trim().toLowerCase();
-      const password = $('auth-password').value;
-      const errBox = $('auth-error');
-      errBox.classList.add('hidden');
-
-      if (!login || login.length < 2) {
-        errBox.textContent = 'Login kamida 2 ta belgidan iborat bo\'lishi kerak.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      const passHash = await hashPassword(password);
-      const users = getUsers();
-
-      if (users[login]) {
-        if (users[login].hash !== passHash) {
-          errBox.textContent = 'Parol noto\'g\'ri kiritildi. Iltimos, qayta tekshiring.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-        showToast(`Xush kelibsiz, ${login}!`, 'success');
-      } else {
-        users[login] = { hash: passHash, createdAt: new Date().toISOString() };
-        saveUsers(users);
-        showToast(`Yangi akkaunt yaratildi: ${login}`, 'success');
-      }
-
-      localStorage.setItem(SESSION_KEY, login);
-      enterApp(login);
-    });
-
-    function enterApp(login) {
-      currentLogin = login;
-      $('sidebar-user-login').textContent = login;
-      $('mobile-user-login').textContent = login;
-      $('auth-screen').classList.add('hidden');
-      $('app-screen').classList.remove('hidden');
-      loadUserData(login);
-      switchTab('agent');
-    }
-
-    function handleLogout() {
-      localStorage.removeItem(SESSION_KEY);
-      currentLogin = null;
-      $('app-screen').classList.add('hidden');
-      $('auth-screen').classList.remove('hidden');
-      $('auth-password').value = '';
-      showToast('Akkauntdan chiqdingiz', 'info');
-    }
-    $('logout-btn-desktop').addEventListener('click', handleLogout);
-    $('logout-btn-mobile').addEventListener('click', handleLogout);
-
-    // Yordamchilar
-    function maskKey(key) {
-      if (!key || key.length < 10) return '••••••••';
-      return `${key.slice(0, 6)}••••••••${key.slice(-4)}`;
-    }
-    function slugify(str) {
-      return (str || 'shaxsiy-agent-site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || `sayt-${Date.now()}`;
-    }
-    function logConsole(text, color = 'text-slate-300') {
-      const box = $('build-console');
-      const time = new Date().toLocaleTimeString('uz-UZ', { hour12: false });
-      const line = document.createElement('div');
-      line.className = color;
-      line.textContent = `[${time}] ${text}`;
-      box.appendChild(line);
-      box.scrollTop = box.scrollHeight;
-    }
-    function setProgress(pct, activeStep = 0, doneSteps = []) {
-      $('build-progress-pct').textContent = `${pct}%`;
-      $('build-progress-bar').style.width = `${pct}%`;
-      document.querySelectorAll('.step-card').forEach(card => {
-        const step = parseInt(card.dataset.step, 10);
-        card.className = 'step-card p-3 rounded-xl border text-xs transition';
-        if (doneSteps.includes(step)) {
-          card.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
-        } else if (step === activeStep) {
-          card.classList.add('bg-electric-500/20', 'border-electric-500', 'text-white', 'active-step');
-        } else {
-          card.classList.add('bg-obsidian/70', 'border-electric-500/15', 'text-slate-400');
-        }
-      });
-    }
-
-    // Gemini API Kalitlar UI
-    function renderKeys() {
-      const container = $('keys-list');
-      $('keys-count-label').textContent = `${state.geminiKeys.length} ta kalit`;
-      if (!state.geminiKeys.length) {
-        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Hozircha Gemini API kalit qo'shilmagan.</div>`;
-        updateStatsUI();
-        return;
-      }
-      container.innerHTML = state.geminiKeys.map((k, idx) => {
-        const badge = k.status === 'active'
-          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Faol</span>'
-          : k.status === 'exhausted'
-            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">Limit tugadi</span>'
-            : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-rose-500/15 text-rose-300 border border-rose-500/30">Kutilmoqda</span>';
-        return `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-obsidian/70 border border-electric-500/15">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-8 h-8 rounded-lg bg-electric-500/15 border border-electric-500/25 flex items-center justify-center font-mono text-xs text-electric-400 shrink-0">#${idx + 1}</div>
-              <div class="min-w-0">
-                <div class="font-mono text-xs text-slate-200 truncate">${maskKey(k.key)}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Ishlatilgan: <span class="font-mono text-slate-300">${k.requests || 0}</span> marta${k.lastError ? ` • ${k.lastError}` : ''}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 self-end sm:self-center">
-              ${badge}
-              <button data-reset-key="${k.id}" class="px-2.5 py-1 rounded-lg text-[11px] bg-electric-500/15 text-electric-400 hover:bg-electric-500/25 transition">Faollashtirish</button>
-              <button data-del-key="${k.id}" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">O'chirish</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('[data-reset-key]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = state.geminiKeys.find(x => x.id === btn.dataset.resetKey);
-          if (item) {
-            item.status = 'active';
-            item.lastError = '';
-            saveUserData();
-            renderKeys();
-            showToast('Kalit qayta faollashtirildi', 'success');
-          }
-        });
-      });
-
-      container.querySelectorAll('[data-del-key]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.geminiKeys = state.geminiKeys.filter(x => x.id !== btn.dataset.delKey);
-          saveUserData();
-          renderKeys();
-          showToast('Kalit o\'chirildi', 'info');
-        });
-      });
-      updateStatsUI();
-    }
-
-    // Tarix UI
-    function renderHistory() {
-      const container = $('history-list');
-      if (!state.history.length) {
-        container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">Hozircha yaratilgan saytlar tarixi bo'sh.</div>`;
-        updateStatsUI();
-        return;
-      }
-      const sorted = [...state.history].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      container.innerHTML = sorted.map(item => `
-        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-electric-500/20 glow-hover transition flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-bold text-sm text-white truncate">${item.name || 'Nomsiz sayt'}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5 font-mono">${item.dateText || item.createdAt}</div>
-            </div>
-            <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-electric-500/15 text-electric-400 border border-electric-500/30">${item.branch || 'main'}</span>
-          </div>
-          <p class="text-xs text-slate-300 line-clamp-2">${item.prompt || ''}</p>
-          <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-            <span class="px-2 py-0.5 rounded-md bg-white/5 font-mono">Key #${item.keyIndex || 1}</span>
-            ${item.githubUrl ? `<a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="text-electric-400 hover:underline truncate max-w-[200px]">GitHub silka ↗</a>` : `<span class="text-slate-500">Lokal kod</span>`}
-          </div>
-          <div class="flex items-center gap-2 pt-1 mt-auto">
-            <button data-preview-id="${item.id}" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-electric-600/25 text-blue-200 border border-electric-500/30 hover:bg-electric-600/40 transition">Ko'rish / Kod</button>
-            <button data-del-history="${item.id}" class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 transition">O'chirish</button>
-          </div>
-        </div>
-      `).join('');
-
-      container.querySelectorAll('[data-preview-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = state.history.find(h => h.id === btn.dataset.previewId);
-          if (item && item.code) openPreviewModal(item.name, `${item.repoName || 'index'}.html • main`, item.code);
-        });
-      });
-
-      container.querySelectorAll('[data-del-history]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.history = state.history.filter(h => h.id !== btn.dataset.delHistory);
-          saveUserData();
-          renderHistory();
-          showToast('Tarixdan o\'chirildi', 'info');
-        });
-      });
-      updateStatsUI();
-    }
-
-    // Telegram Bot xabar
-    async function sendTelegramMessage(text) {
-      const { botName, botToken, chatId } = state.telegram;
-      if (!botToken || !chatId) return { ok: false, skipped: true };
-      const prefix = botName ? `🤖 *${botName}*\n` : '🤖 *Shaxsiy Agent*\n';
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chatId, text: prefix + text, parse_mode: 'Markdown' })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          state.stats.totalTelegram = (state.stats.totalTelegram || 0) + 1;
-          saveUserData();
-          updateStatsUI();
-          return { ok: true };
-        }
-        return { ok: false, error: data.description || 'Telegram xatoligi' };
-      } catch (e) {
-        return { ok: false, error: e.message };
-      }
-    }
-
-    // Gemini API chaqiruv (Avto-rotatsiya)
-    async function generateWebsiteWithFailover(prompt) {
-      if (!state.geminiKeys.length) {
-        throw new Error('Kamida 1 ta Gemini API kalit qo\'shing ("Gemini API" bo\'limida).');
-      }
-      const systemInstruction = `Siz professional veb-dasturchisiz. Foydalanuvchi so'ragan veb-saytni TO'LIQ, chiroyli, zamonaviy, mobil va kompyuterga moslashtirilgan YAGONA HTML fayl ko'rinishida yozing (ichida Tailwind CDN yoki CSS va JS bo'lsin). Matnlar o'zbek tilida bo'lsin. Javobda FAQAT toza HTML kod qaytaring (\`\`\`html belgilarsiz).`;
-      let attempts = 0;
-
-      for (let i = 0; i < state.geminiKeys.length; i++) {
-        const keyObj = state.geminiKeys[i];
-        if (keyObj.status === 'exhausted') continue;
-        attempts++;
-        logConsole(`Gemini API kalit #${i + 1} (${maskKey(keyObj.key)}) sinab ko'rilmoqda...`, 'text-electric-400');
-        await sendTelegramMessage(`⚡ Gemini API kalit *#${i + 1}* ishlatilmoqda...`);
-
+    (function () {
+      // Safe storage with in-memory fallback
+      const memoryStorage = {};
+      function safeGet(key) {
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(keyObj.key)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemInstruction }] },
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
-            })
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : (memoryStorage[key] || null);
+        } catch (e) {
+          return memoryStorage[key] || null;
+        }
+      }
+      function safeSet(key, value) {
+        memoryStorage[key] = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // sandboxed iframe fallback
+        }
+      }
+      function safeRemove(key) {
+        delete memoryStorage[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          // sandboxed iframe fallback
+        }
+      }
+
+      // Synchronous pure-JS hash (no crypto.subtle needed)
+      function simpleHash(str) {
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      }
+
+      // Full Gemini Model Catalog
+      const DEFAULT_MODEL_GROUPS = [
+        {
+          label: 'Gemini 4 seriyasi',
+          models: [
+            { id: 'gemini-4.0-pro', name: 'gemini-4.0-pro — Gemini 4.0 Pro' },
+            { id: 'gemini-4.0-flash', name: 'gemini-4.0-flash — Gemini 4.0 Flash' }
+          ]
+        },
+        {
+          label: 'Gemini 3.8 / 3.5 / 3.0 seriyasi',
+          models: [
+            { id: 'gemini-3.8-flash', name: 'gemini-3.8-flash — Gemini 3.8 Flash' },
+            { id: 'gemini-3.5-pro', name: 'gemini-3.5-pro — Gemini 3.5 Pro' },
+            { id: 'gemini-3.5-flash', name: 'gemini-3.5-flash — Gemini 3.5 Flash (Standart)' },
+            { id: 'gemini-3.5-flash-lite', name: 'gemini-3.5-flash-lite — Gemini 3.5 Flash-Lite' },
+            { id: 'gemini-3.0-pro-preview', name: 'gemini-3.0-pro-preview — Gemini 3.0 Pro (Preview)' },
+            { id: 'gemini-3.0-flash-preview', name: 'gemini-3.0-flash-preview — Gemini 3.0 Flash (Preview)' }
+          ]
+        },
+        {
+          label: 'Gemini 2.5 seriyasi',
+          models: [
+            { id: 'gemini-2.5-pro', name: 'gemini-2.5-pro — Gemini 2.5 Pro' },
+            { id: 'gemini-2.5-flash', name: 'gemini-2.5-flash — Gemini 2.5 Flash' },
+            { id: 'gemini-2.5-flash-lite', name: 'gemini-2.5-flash-lite — Gemini 2.5 Flash-Lite' }
+          ]
+        },
+        {
+          label: 'Gemini 2.0 seriyasi',
+          models: [
+            { id: 'gemini-2.0-flash', name: 'gemini-2.0-flash — Gemini 2.0 Flash' },
+            { id: 'gemini-2.0-flash-lite', name: 'gemini-2.0-flash-lite — Gemini 2.0 Flash-Lite' },
+            { id: 'gemini-2.0-flash-thinking-exp', name: 'gemini-2.0-flash-thinking-exp — Thinking Exp' }
+          ]
+        },
+        {
+          label: 'Gemini 1.5 seriyasi',
+          models: [
+            { id: 'gemini-1.5-pro', name: 'gemini-1.5-pro — Gemini 1.5 Pro' },
+            { id: 'gemini-1.5-flash', name: 'gemini-1.5-flash — Gemini 1.5 Flash' },
+            { id: 'gemini-1.5-flash-8b', name: 'gemini-1.5-flash-8b — Gemini 1.5 Flash-8B' }
+          ]
+        }
+      ];
+
+      let dynamicModels = [];
+      const USERS_KEY = 'shaxsiy_agent_users_v4';
+      const SESSION_KEY = 'shaxsiy_agent_session_v4';
+      let currentLogin = null;
+      let timerInterval = null;
+
+      function defaultState() {
+        return {
+          geminiKeys: [],
+          selectedModel: 'gemini-3.5-flash',
+          github: { token: '', username: '' },
+          telegram: { botName: '', botToken: '', chatId: '' },
+          stats: { totalPushes: 0, totalTelegram: 0, totalCalls: 0 },
+          history: []
+        };
+      }
+
+      const state = Object.assign(defaultState(), {
+        lastGenerated: null,
+        isBuilding: false,
+        modalCode: ''
+      });
+
+      const $ = function (id) { return document.getElementById(id); };
+
+      function showToast(message, type) {
+        const container = $('toast-container');
+        if (!container) return;
+        const colors = {
+          success: 'bg-emerald-500/20 border-emerald-500/45 text-emerald-200',
+          error: 'bg-rose-500/20 border-rose-500/45 text-rose-200',
+          warn: 'bg-amber-500/20 border-amber-500/45 text-amber-200',
+          info: 'bg-electric-500/20 border-electric-500/45 text-blue-100'
+        };
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md text-xs font-medium shadow-lg animate-in ' + (colors[type] || colors.info);
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3500);
+      }
+
+      function animateCount(el, target) {
+        if (!el) return;
+        const start = parseInt(el.textContent, 10) || 0;
+        const end = Number(target) || 0;
+        if (start === end) { el.textContent = String(end); return; }
+        const duration = 380;
+        const startTime = performance.now();
+        function tick(now) {
+          const p = Math.min((now - startTime) / duration, 1);
+          el.textContent = String(Math.round(start + (end - start) * p));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function updateStatsUI() {
+        const activeKeys = state.geminiKeys.filter(function (k) { return k.status === 'active'; }).length;
+        animateCount($('stat-sites'), state.history.length);
+        animateCount($('stat-keys'), activeKeys);
+        $('stat-keys-total').textContent = state.geminiKeys.length;
+        animateCount($('stat-pushes'), state.stats.totalPushes || 0);
+        animateCount($('stat-telegram'), state.stats.totalTelegram || 0);
+        animateCount($('stat-calls'), state.stats.totalCalls || 0);
+        $('sidebar-keys-badge').textContent = state.geminiKeys.length;
+        $('sidebar-history-badge').textContent = state.history.length;
+        $('stat-bot-name').textContent = state.telegram.botName ? 'Bot: ' + state.telegram.botName : 'Bot: kiritilmagan';
+      }
+
+      function getAllKnownModelIds() {
+        const ids = [];
+        DEFAULT_MODEL_GROUPS.forEach(function (g) {
+          g.models.forEach(function (m) { ids.push(m.id); });
+        });
+        dynamicModels.forEach(function (m) {
+          if (ids.indexOf(m.id) === -1) ids.push(m.id);
+        });
+        return ids;
+      }
+
+      function populateModelSelects() {
+        const allIds = [];
+        let html = '';
+        DEFAULT_MODEL_GROUPS.forEach(function (group) {
+          html += '<optgroup label="' + group.label + '">';
+          group.models.forEach(function (m) {
+            allIds.push(m.id);
+            html += '<option value="' + m.id + '">' + m.name + '</option>';
           });
+          html += '</optgroup>';
+        });
 
-          state.stats.totalCalls = (state.stats.totalCalls || 0) + 1;
-          keyObj.requests = (keyObj.requests || 0) + 1;
+        const extra = dynamicModels.filter(function (m) { return allIds.indexOf(m.id) === -1; });
+        if (extra.length) {
+          html += '<optgroup label="API orqali yuklangan modellar">';
+          extra.forEach(function (m) {
+            html += '<option value="' + m.id + '">' + m.id + ' — ' + m.name + '</option>';
+          });
+          html += '</optgroup>';
+        }
 
-          if (res.status === 429 || res.status === 403) {
-            keyObj.status = 'exhausted';
-            keyObj.lastError = `Limit tugadi (${res.status})`;
-            saveUserData();
-            renderKeys();
-            logConsole(`⚠️ Kalit #${i + 1} limiti tugadi (${res.status}). Keyingisiga o'tilmoqda...`, 'text-amber-400');
-            showToast(`Kalit #${i + 1} limiti tugadi — keyingisiga o'tildi`, 'warn');
-            await sendTelegramMessage(`⚠️ Kalit *#${i + 1}* limiti tugadi. Keyingi kalitga o'tilmoqda...`);
-            continue;
+        html += '<optgroup label="Boshqa"><option value="custom">Boshqa (O\'zim kiritaman)</option></optgroup>';
+        $('agent-model-select').innerHTML = html;
+        $('api-model-select').innerHTML = html;
+        syncModelSelectorsUI();
+      }
+
+      function syncModelSelectorsUI() {
+        const model = state.selectedModel || 'gemini-3.5-flash';
+        const isKnown = getAllKnownModelIds().indexOf(model) !== -1;
+        const val = isKnown ? model : 'custom';
+
+        $('agent-model-select').value = val;
+        $('api-model-select').value = val;
+        $('agent-custom-model-wrap').classList.toggle('hidden', isKnown);
+        $('api-custom-model-wrap').classList.toggle('hidden', isKnown);
+
+        if (!isKnown) {
+          $('agent-custom-model').value = model;
+          $('api-custom-model').value = model;
+        }
+      }
+
+      function getActiveModelId() {
+        const m = (state.selectedModel || '').trim();
+        return (m && m !== 'custom') ? m : 'gemini-3.5-flash';
+      }
+
+      function bindModelSelectors() {
+        function onChange(srcSelect, srcCustom) {
+          if (srcSelect.value === 'custom') {
+            $('agent-model-select').value = 'custom';
+            $('api-model-select').value = 'custom';
+            $('agent-custom-model-wrap').classList.remove('hidden');
+            $('api-custom-model-wrap').classList.remove('hidden');
+            state.selectedModel = srcCustom.value.trim() || 'gemini-3.5-flash';
+            srcCustom.focus();
+          } else {
+            state.selectedModel = srcSelect.value;
+            syncModelSelectorsUI();
           }
-
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            keyObj.status = 'error';
-            keyObj.lastError = errData?.error?.message?.slice(0, 40) || `HTTP ${res.status}`;
-            saveUserData();
-            renderKeys();
-            logConsole(`❌ Kalit #${i + 1} xatosi: ${keyObj.lastError}`, 'text-rose-400');
-            continue;
-          }
-
-          const data = await res.json();
-          let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          rawText = rawText.replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-          if (!rawText || (!rawText.includes('<html') && !rawText.includes('<!DOCTYPE') && !rawText.includes('<body'))) {
-            throw new Error('AI to\'liq HTML kod qaytarmadi.');
-          }
-          keyObj.status = 'active';
-          keyObj.lastError = '';
           saveUserData();
-          renderKeys();
-          return { code: rawText, keyIndex: i + 1 };
-        } catch (err) {
-          keyObj.lastError = err.message.slice(0, 40);
-          logConsole(`❌ Kalit #${i + 1} xatosi: ${err.message}`, 'text-rose-400');
         }
-      }
-      if (attempts === 0) throw new Error('Barcha Gemini API kalitlarning limiti tugagan.');
-      throw new Error('Hech bir Gemini API kalit orqali kod olib bo\'lmadi.');
-    }
+        $('agent-model-select').addEventListener('change', function () {
+          onChange($('agent-model-select'), $('agent-custom-model'));
+        });
+        $('api-model-select').addEventListener('change', function () {
+          onChange($('api-model-select'), $('api-custom-model'));
+        });
+        $('agent-custom-model').addEventListener('input', function (e) {
+          state.selectedModel = e.target.value.trim();
+          $('api-custom-model').value = e.target.value;
+          saveUserData();
+        });
+        $('api-custom-model').addEventListener('input', function (e) {
+          state.selectedModel = e.target.value.trim();
+          $('agent-custom-model').value = e.target.value;
+          saveUserData();
+        });
 
-    // GitHub Push (main)
-    async function pushToGitHub(repoName, htmlCode) {
-      const { token, username } = state.github;
-      if (!token || !username) return { ok: false, skipped: true, reason: 'GitHub token yoki Username kiritilmagan' };
-      const headers = { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
-      let repoUrl = `https://github.com/${username}/${repoName}`;
-      try {
-        const checkRes = await fetch(`https://api.github.com/repos/${username}/${repoName}`, { headers });
-        if (checkRes.status === 404) {
-          logConsole(`GitHub da "${repoName}" reposi yaratilmoqda...`, 'text-electric-400');
-          const createRes = await fetch(`https://api.github.com/user/repos`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ name: repoName, description: 'Shaxsiy Agent yaratgan sayt', private: false, auto_init: true })
-          });
-          if (!createRes.ok) {
-            const err = await createRes.json().catch(() => ({}));
-            return { ok: false, error: err.message || `Repo yaratib bo'lmadi (${createRes.status})` };
+        async function refreshHandler() {
+          const activeKey = state.geminiKeys.find(function (k) { return k.status === 'active'; }) || state.geminiKeys[0];
+          if (!activeKey) {
+            showToast('Avval "Gemini API" bo\'limida kamida 1 ta kalit qo\'shing!', 'warn');
+            return;
           }
-          const created = await createRes.json();
-          repoUrl = created.html_url || repoUrl;
-          await new Promise(r => setTimeout(r, 1200));
+          showToast('API orqali modellar yuklanmoqda...', 'info');
+          try {
+            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(activeKey.key));
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const list = (data.models || [])
+              .filter(function (m) {
+                return Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.indexOf('generateContent') !== -1;
+              })
+              .map(function (m) {
+                const id = m.name.replace(/^models\//, '');
+                return { id: id, name: m.displayName || id };
+              });
+            if (!list.length) throw new Error('Modellar ro\'yxati bo\'sh qaytdi');
+            dynamicModels = list;
+            populateModelSelects();
+            showToast(list.length + ' ta model yuklandi!', 'success');
+          } catch (err) {
+            showToast('Modellarni yuklab bo\'lmadi: ' + err.message, 'error');
+          }
         }
-        let sha;
-        const fileCheck = await fetch(`https://api.github.com/repos/${username}/${repoName}/contents/index.html?ref=main`, { headers });
-        if (fileCheck.ok) sha = (await fileCheck.json()).sha;
-
-        const base64Content = btoa(unescape(encodeURIComponent(htmlCode)));
-        const putBody = { message: 'Shaxsiy Agent: sayt yangilandi (main)', content: base64Content, branch: 'main' };
-        if (sha) putBody.sha = sha;
-
-        const putRes = await fetch(`https://api.github.com/repos/${username}/${repoName}/contents/index.html`, {
-          method: 'PUT', headers, body: JSON.stringify(putBody)
-        });
-        if (!putRes.ok) {
-          const err = await putRes.json().catch(() => ({}));
-          return { ok: false, error: err.message || `Push xatoligi (${putRes.status})` };
-        }
-        state.stats.totalPushes = (state.stats.totalPushes || 0) + 1;
-        saveUserData();
-        updateStatsUI();
-        return { ok: true, url: repoUrl };
-      } catch (err) {
-        return { ok: false, error: err.message };
+        $('agent-refresh-models-btn').addEventListener('click', refreshHandler);
+        $('api-refresh-models-btn').addEventListener('click', refreshHandler);
       }
-    }
 
-    // Preview Modal
-    function openPreviewModal(title, subtitle, code) {
-      state.modalCode = code;
-      $('modal-title').textContent = title || 'Sayt ko\'rinishi';
-      $('modal-subtitle').textContent = subtitle || 'index.html • main';
-      $('preview-iframe').classList.remove('hidden');
-      $('preview-code-area').classList.add('hidden');
-      $('modal-toggle-view').textContent = 'Kodni ko\'rish';
-      $('preview-iframe').srcdoc = code;
-      $('preview-code-area').value = code;
-      $('preview-modal').classList.remove('hidden');
-    }
-    $('modal-close-btn').addEventListener('click', () => $('preview-modal').classList.add('hidden'));
-    $('modal-toggle-view').addEventListener('click', () => {
-      const showingCode = $('preview-iframe').classList.contains('hidden');
-      $('preview-iframe').classList.toggle('hidden', !showingCode);
-      $('preview-code-area').classList.toggle('hidden', showingCode);
-      $('modal-toggle-view').textContent = showingCode ? 'Kodni ko\'rish' : 'Saytni ko\'rish';
-    });
-    $('modal-copy-btn').addEventListener('click', () => {
-      const ta = $('preview-code-area');
-      const wasHidden = ta.classList.contains('hidden');
-      if (wasHidden) ta.classList.remove('hidden');
-      ta.select();
-      document.execCommand('copy');
-      if (wasHidden) ta.classList.add('hidden');
-      showToast('HTML kod nusxalandi!', 'success');
-    });
-    $('modal-download-btn').addEventListener('click', () => {
-      const blob = new Blob([state.modalCode], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('index.html yuklab olindi', 'success');
-    });
+      function getUsers() {
+        try { return JSON.parse(safeGet(USERS_KEY) || '{}'); }
+        catch (e) { return {}; }
+      }
+      function saveUsers(users) {
+        safeSet(USERS_KEY, JSON.stringify(users));
+      }
+      function getDataKey(login) {
+        return 'shaxsiy_agent_data_' + login.toLowerCase();
+      }
 
-    // BUILD JARAYONI
-    $('build-btn').addEventListener('click', async () => {
-      if (state.isBuilding) return;
-      const prompt = $('site-prompt').value.trim();
-      if (!prompt) { showToast('Iltimos, qanday sayt yaratishni yozing!', 'warn'); return; }
-
-      const rawName = $('project-name').value.trim();
-      const displayName = rawName || prompt.slice(0, 36);
-      const repoName = slugify(rawName || `agent-site-${Date.now().toString().slice(-5)}`);
-
-      state.isBuilding = true;
-      $('build-btn').disabled = true;
-      $('build-console').innerHTML = '';
-      $('build-status-dot').className = 'w-2 h-2 rounded-full bg-electric-500 animate-ping';
-
-      const startMs = Date.now();
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        $('build-timer').textContent = `${((Date.now() - startMs) / 1000).toFixed(1)}s`;
-      }, 100);
-
-      try {
-        // 01 — Nom
-        setProgress(20, 1, []);
-        logConsole(`[01 Nom] Loyiha va repo nomi aniqlandi: "${displayName}" (${repoName})`, 'text-white');
-        await sendTelegramMessage(`🚀 *01 — Nom*\nLoyiha: ${displayName}\nRepo: \`${repoName}\`\nBranch: \`main\``);
-
-        // 02 — Kod
-        setProgress(40, 2, [1]);
-        logConsole('[02 Kod] Gemini API orqali veb-sayt kodi yaratilmoqda...', 'text-electric-400');
-        const { code, keyIndex } = await generateWebsiteWithFailover(prompt);
-
-        // 03 — Sifat
-        setProgress(60, 3, [1, 2]);
-        logConsole('[03 Sifat] Yaratilgan HTML/CSS/JS kod sifati va to\'liqligi tekshirilmoqda...', 'text-cyan-300');
-        const hasDocType = /<!DOCTYPE\s+html>/i.test(code) || /<html[\s>]/i.test(code);
-        const hasBody = /<body[\s>]/i.test(code) && /<\/body>/i.test(code);
-        const codeSizeKb = (new Blob([code]).size / 1024).toFixed(1);
-        if (!hasDocType || !hasBody) {
-          logConsole(`⚠️ [03 Sifat] HTML struktura qisman to'liq (${codeSizeKb} KB), davom etilmoqda...`, 'text-amber-300');
-        } else {
-          logConsole(`✅ [03 Sifat] Kod sifati tasdiqlandi (${codeSizeKb} KB, Gemini Key #${keyIndex}).`, 'text-emerald-400');
+      function loadUserData(login) {
+        try {
+          const raw = safeGet(getDataKey(login));
+          const parsed = raw ? JSON.parse(raw) : {};
+          state.geminiKeys = Array.isArray(parsed.geminiKeys) ? parsed.geminiKeys : [];
+          state.selectedModel = parsed.selectedModel || 'gemini-3.5-flash';
+          state.github = parsed.github || { token: '', username: '' };
+          state.telegram = parsed.telegram || { botName: '', botToken: '', chatId: '' };
+          state.stats = parsed.stats || { totalPushes: 0, totalTelegram: 0, totalCalls: 0 };
+          state.history = Array.isArray(parsed.history) ? parsed.history : [];
+        } catch (e) {
+          Object.assign(state, defaultState());
         }
-        await sendTelegramMessage(`🔍 *03 — Sifat*\nKod tekshirildi: ${codeSizeKb} KB\nAPI Key: #${keyIndex}`);
-        state.lastGenerated = { name: displayName, repoName, code };
-        $('preview-last-btn').classList.remove('hidden');
-
-        // 04 — GitHub joylash
-        setProgress(80, 4, [1, 2, 3]);
-        logConsole(`[04 GitHub joylash] "${repoName}" reposiga (main branch) yuklanmoqda...`, 'text-electric-400');
-        const ghRes = await pushToGitHub(repoName, code);
-        let finalUrl = '';
-        if (ghRes.ok) {
-          finalUrl = ghRes.url;
-          logConsole(`✅ [04 GitHub joylash] Yuklandi (main): ${finalUrl}`, 'text-emerald-400');
-          showToast('GitHub (main) ga yuklandi!', 'success');
-        } else if (ghRes.skipped) {
-          logConsole(`ℹ️ [04 GitHub joylash] O'tkazib yuborildi: ${ghRes.reason}`, 'text-amber-300');
-        } else {
-          logConsole(`⚠️ [04 GitHub joylash] Xatolik: ${ghRes.error}`, 'text-rose-400');
-          showToast('GitHub xatoligi: ' + ghRes.error, 'error');
-        }
-
-        // 05 — Tayyor!
-        setProgress(100, 5, [1, 2, 3, 4]);
-        const now = new Date();
-        const dateText = now.toLocaleString('uz-UZ');
-        state.history.push({
-          id: `${Date.now()}`,
-          name: displayName,
-          repoName,
-          prompt,
-          code,
-          branch: 'main',
-          keyIndex,
-          githubUrl: finalUrl,
-          createdAt: now.toISOString(),
-          dateText
-        });
-        saveUserData();
+        $('gh-token').value = state.github.token || '';
+        $('gh-username').value = state.github.username || '';
+        $('tg-bot-name').value = state.telegram.botName || '';
+        $('tg-bot-token').value = state.telegram.botToken || '';
+        $('tg-chat-id').value = state.telegram.chatId || '';
+        populateModelSelects();
+        renderKeys();
         renderHistory();
-
-        const tgRes = await sendTelegramMessage(`✅ *05 — Tayyor!*\nNomi: ${displayName}\nVaqt: ${dateText}\nAPI Key: #${keyIndex}\nBranch: \`main\`${finalUrl ? `\nSilka: ${finalUrl}` : ''}`);
-        if (tgRes.ok) logConsole('✅ [05 Tayyor!] Telegram botga yakuniy xabar yuborildi.', 'text-cyan-300');
-
-        setProgress(100, 0, [1, 2, 3, 4, 5]);
-        logConsole('🎉 [05 Tayyor!] Barcha bosqichlar muvaffaqiyatli yakunlandi!', 'text-emerald-400 font-bold');
-        showToast('Veb-sayt muvaffaqiyatli yaratildi!', 'success');
-        openPreviewModal(displayName, `${repoName} • main`, code);
-      } catch (err) {
-        logConsole(`❌ Xatolik: ${err.message}`, 'text-rose-400 font-bold');
-        showToast(err.message, 'error');
-        await sendTelegramMessage(`❌ *Xatolik:* ${err.message}`);
-      } finally {
-        clearInterval(timerInterval);
-        state.isBuilding = false;
-        $('build-btn').disabled = false;
-        $('build-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+        updateStatsUI();
       }
-    });
 
-    $('preview-last-btn').addEventListener('click', () => {
-      if (state.lastGenerated) openPreviewModal(state.lastGenerated.name, `${state.lastGenerated.repoName} • main`, state.lastGenerated.code);
-    });
-
-    // API Kalit qo'shish / tiklash
-    $('add-keys-btn').addEventListener('click', () => {
-      const raw = $('bulk-keys-input').value.trim();
-      if (!raw) { showToast('Kamida 1 ta API kalit kiriting', 'warn'); return; }
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 10);
-      if (!lines.length) { showToast('Yaroqli API kalit topilmadi', 'warn'); return; }
-      const existing = new Set(state.geminiKeys.map(k => k.key));
-      let added = 0;
-      for (const key of lines) {
-        if (!existing.has(key)) {
-          state.geminiKeys.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, key, status: 'active', requests: 0, lastError: '' });
-          added++;
-        }
-      }
-      $('bulk-keys-input').value = '';
-      saveUserData();
-      renderKeys();
-      showToast(`${added} ta yangi Gemini API kalit qo'shildi!`, 'success');
-    });
-
-    $('reset-all-keys-btn').addEventListener('click', () => {
-      state.geminiKeys.forEach(k => { k.status = 'active'; k.lastError = ''; });
-      saveUserData();
-      renderKeys();
-      showToast('Barcha kalitlar Faol holatga tiklandi', 'success');
-    });
-
-    // GitHub saqlash va tekshirish
-    $('github-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      state.github.token = $('gh-token').value.trim();
-      state.github.username = $('gh-username').value.trim();
-      saveUserData();
-      showToast('GitHub sozlamalari saqlandi (branch: main)', 'success');
-    });
-
-    $('gh-check-btn').addEventListener('click', async () => {
-      const token = $('gh-token').value.trim();
-      const box = $('gh-status-box');
-      if (!token) { showToast('Avval GitHub Token kiriting', 'warn'); return; }
-      box.classList.remove('hidden');
-      box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-electric-500/10 border-electric-500/30 text-electric-400';
-      box.textContent = 'GitHub bilan ulanish tekshirilmoqda...';
-      try {
-        const res = await fetch('https://api.github.com/user', {
-          headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        $('gh-username').value = data.login || $('gh-username').value;
-        state.github.token = token;
-        state.github.username = data.login || $('gh-username').value;
-        saveUserData();
-        box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
-        box.textContent = `✅ Ulandi! Foydalanuvchi: @${data.login} (branch: main)`;
-        showToast(`GitHub ulandi: @${data.login}`, 'success');
-      } catch (err) {
-        box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-rose-500/15 border-rose-500/35 text-rose-300';
-        box.textContent = `❌ Ulanib bo'lmadi: ${err.message}. Tokenni tekshiring.`;
-      }
-    });
-
-    // Telegram saqlash va test
-    $('telegram-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      state.telegram.botName = $('tg-bot-name').value.trim();
-      state.telegram.botToken = $('tg-bot-token').value.trim();
-      state.telegram.chatId = $('tg-chat-id').value.trim();
-      saveUserData();
-      updateStatsUI();
-      showToast('Telegram bot sozlamalari saqlandi!', 'success');
-    });
-
-    $('tg-test-btn').addEventListener('click', async () => {
-      state.telegram.botName = $('tg-bot-name').value.trim();
-      state.telegram.botToken = $('tg-bot-token').value.trim();
-      state.telegram.chatId = $('tg-chat-id').value.trim();
-      if (!state.telegram.botToken || !state.telegram.chatId) {
-        showToast('Bot Token va Chat ID kiriting!', 'warn');
-        return;
-      }
-      saveUserData();
-      const res = await sendTelegramMessage('✅ Test xabar! Shaxsiy Agent muvaffaqiyatli ulandi.');
-      if (res.ok) showToast('Test xabar Telegramga yuborildi!', 'success');
-      else showToast('Telegram xatosi: ' + res.error, 'error');
-    });
-
-    // SINXRONLASH (EKSPORT / IMPORT)
-    function getExportJson() {
-      return JSON.stringify({
-        app: 'Shaxsiy Agent',
-        login: currentLogin,
-        exportedAt: new Date().toISOString(),
-        data: {
+      function saveUserData() {
+        if (!currentLogin) return;
+        safeSet(getDataKey(currentLogin), JSON.stringify({
           geminiKeys: state.geminiKeys,
+          selectedModel: state.selectedModel,
           github: state.github,
           telegram: state.telegram,
           stats: state.stats,
           history: state.history
+        }));
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+        const target = $('tab-' + tabName);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          const active = btn.dataset.tab === tabName;
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ' + (
+            active ? 'bg-electric-500/20 text-white border border-electric-500/40' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+          );
+        });
+        document.querySelectorAll('.nav-btn-mobile').forEach(function (btn) {
+          const active = btn.dataset.tab === tabName;
+          btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition ' + (
+            active ? 'bg-electric-500/20 text-electric-400' : 'text-slate-400'
+          );
+        });
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+      });
+
+      // Password toggle
+      $('toggle-password-btn').addEventListener('click', function () {
+        const inp = $('auth-password');
+        const isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        $('eye-icon-show').classList.toggle('hidden', isPass);
+        $('eye-icon-hide').classList.toggle('hidden', !isPass);
+      });
+
+      // Login / Register
+      $('auth-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const login = ($('auth-login').value || '').trim().toLowerCase();
+        const password = $('auth-password').value || '';
+        const errBox = $('auth-error');
+        errBox.classList.add('hidden');
+
+        if (login.length < 2) {
+          errBox.textContent = 'Login kamida 2 ta belgidan iborat bo\'lishi kerak.';
+          errBox.classList.remove('hidden');
+          return;
         }
-      }, null, 2);
-    }
+        if (password.length < 4) {
+          errBox.textContent = 'Parol kamida 4 ta belgidan iborat bo\'lishi kerak.';
+          errBox.classList.remove('hidden');
+          return;
+        }
 
-    $('export-file-btn').addEventListener('click', () => {
-      const json = getExportJson();
-      $('sync-code-area').value = json;
-      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `shaxsiy-agent-${currentLogin}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('JSON fayl yuklab olindi!', 'success');
-    });
+        try {
+          const passHash = simpleHash(password);
+          const users = getUsers();
 
-    $('export-copy-btn').addEventListener('click', () => {
-      const json = getExportJson();
-      const ta = $('sync-code-area');
-      ta.value = json;
-      ta.select();
-      document.execCommand('copy');
-      showToast('Sinxron kod nusxalandi!', 'success');
-    });
+          if (users[login]) {
+            if (users[login].hash !== passHash) {
+              errBox.textContent = 'Parol noto\'g\'ri kiritildi. Iltimos, qayta tekshiring.';
+              errBox.classList.remove('hidden');
+              return;
+            }
+            showToast('Xush kelibsiz, ' + login + '!', 'success');
+          } else {
+            users[login] = { hash: passHash, createdAt: new Date().toISOString() };
+            saveUsers(users);
+            showToast('Yangi akkaunt yaratildi: ' + login, 'success');
+          }
 
-    function applyImportedData(rawText) {
-      try {
-        const parsed = JSON.parse(rawText);
-        const d = parsed.data || parsed;
-        if (Array.isArray(d.geminiKeys)) state.geminiKeys = d.geminiKeys;
-        if (d.github) state.github = d.github;
-        if (d.telegram) state.telegram = d.telegram;
-        if (d.stats) state.stats = d.stats;
-        if (Array.isArray(d.history)) state.history = d.history;
+          safeSet(SESSION_KEY, login);
+          enterApp(login);
+        } catch (err) {
+          errBox.textContent = 'Kirishda xatolik: ' + err.message;
+          errBox.classList.remove('hidden');
+        }
+      });
+
+      function enterApp(login) {
+        currentLogin = login;
+        $('sidebar-user-login').textContent = login;
+        $('mobile-user-login').textContent = login;
+        $('auth-screen').classList.add('hidden');
+        $('app-screen').classList.remove('hidden');
+        loadUserData(login);
+        switchTab('agent');
+      }
+
+      function handleLogout() {
+        safeRemove(SESSION_KEY);
+        currentLogin = null;
+        $('app-screen').classList.add('hidden');
+        $('auth-screen').classList.remove('hidden');
+        $('auth-password').value = '';
+        showToast('Akkauntdan chiqdingiz', 'info');
+      }
+      $('logout-btn-desktop').addEventListener('click', handleLogout);
+      $('logout-btn-mobile').addEventListener('click', handleLogout);
+
+      function maskKey(key) {
+        if (!key || key.length < 10) return '••••••••';
+        return key.slice(0, 6) + '••••••••' + key.slice(-4);
+      }
+      function slugify(str) {
+        return (str || 'shaxsiy-agent-site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || ('sayt-' + Date.now());
+      }
+      function logConsole(text, color) {
+        const box = $('build-console');
+        const time = new Date().toLocaleTimeString('uz-UZ', { hour12: false });
+        const line = document.createElement('div');
+        line.className = color || 'text-slate-300';
+        line.textContent = '[' + time + '] ' + text;
+        box.appendChild(line);
+        box.scrollTop = box.scrollHeight;
+      }
+      function setProgress(pct, activeStep, doneSteps) {
+        $('build-progress-pct').textContent = pct + '%';
+        $('build-progress-bar').style.width = pct + '%';
+        document.querySelectorAll('.step-card').forEach(function (card) {
+          const step = parseInt(card.dataset.step, 10);
+          card.className = 'step-card p-3 rounded-xl border text-xs transition ' + (step === 5 ? 'col-span-2 sm:col-span-1' : '');
+          if (doneSteps.indexOf(step) !== -1) {
+            card.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+          } else if (step === activeStep) {
+            card.classList.add('bg-electric-500/20', 'border-electric-500', 'text-white', 'active-step');
+          } else {
+            card.classList.add('bg-obsidian/70', 'border-electric-500/15', 'text-slate-400');
+          }
+        });
+      }
+
+      function renderKeys() {
+        const container = $('keys-list');
+        $('keys-count-label').textContent = state.geminiKeys.length + ' ta kalit';
+        if (!state.geminiKeys.length) {
+          container.innerHTML = '<div class="text-center py-8 text-sm text-slate-500">Hozircha Gemini API kalit qo\'shilmagan.</div>';
+          updateStatsUI();
+          return;
+        }
+        container.innerHTML = state.geminiKeys.map(function (k, idx) {
+          const badge = k.status === 'active'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Faol</span>'
+            : k.status === 'exhausted'
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">Limit tugadi</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-rose-500/15 text-rose-300 border border-rose-500/30">Xatolik</span>';
+          return (
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-obsidian/70 border border-electric-500/15">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                '<div class="w-8 h-8 rounded-lg bg-electric-500/15 border border-electric-500/25 flex items-center justify-center font-mono text-xs text-electric-400 shrink-0">#' + (idx + 1) + '</div>' +
+                '<div class="min-w-0">' +
+                  '<div class="font-mono text-xs text-slate-200 truncate">' + maskKey(k.key) + '</div>' +
+                  '<div class="text-[11px] text-slate-500 mt-0.5">Ishlatilgan: <span class="font-mono text-slate-300">' + (k.requests || 0) + '</span> marta' + (k.lastError ? ' • ' + k.lastError : '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 self-end sm:self-center">' +
+                badge +
+                '<button type="button" data-reset-key="' + k.id + '" class="px-2.5 py-1 rounded-lg text-[11px] bg-electric-500/15 text-electric-400 hover:bg-electric-500/25 transition">Faollashtirish</button>' +
+                '<button type="button" data-del-key="' + k.id + '" class="px-2.5 py-1 rounded-lg text-[11px] bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">O\'chirish</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-reset-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = state.geminiKeys.find(function (x) { return x.id === btn.dataset.resetKey; });
+            if (item) {
+              item.status = 'active';
+              item.lastError = '';
+              saveUserData();
+              renderKeys();
+              showToast('Kalit qayta faollashtirildi', 'success');
+            }
+          });
+        });
+        container.querySelectorAll('[data-del-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.geminiKeys = state.geminiKeys.filter(function (x) { return x.id !== btn.dataset.delKey; });
+            saveUserData();
+            renderKeys();
+            showToast('Kalit o\'chirildi', 'info');
+          });
+        });
+        updateStatsUI();
+      }
+
+      function renderHistory() {
+        const container = $('history-list');
+        if (!state.history.length) {
+          container.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-500">Hozircha yaratilgan saytlar tarixi bo\'sh.</div>';
+          updateStatsUI();
+          return;
+        }
+        const sorted = state.history.slice().sort(function (a, b) {
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+        container.innerHTML = sorted.map(function (item) {
+          const linkHtml = item.githubUrl
+            ? '<a href="' + item.githubUrl + '" target="_blank" rel="noopener noreferrer" class="text-electric-400 hover:underline truncate max-w-[200px]">GitHub silka ↗</a>'
+            : '<span class="text-slate-500">Lokal kod</span>';
+          return (
+            '<div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-electric-500/20 glow-hover transition flex flex-col gap-3">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="font-bold text-sm text-white truncate">' + (item.name || 'Nomsiz sayt') + '</div>' +
+                  '<div class="text-[11px] text-slate-400 mt-0.5 font-mono">' + (item.dateText || item.createdAt) + '</div>' +
+                '</div>' +
+                '<span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-electric-500/15 text-electric-400 border border-electric-500/30">' + (item.branch || 'main') + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-300 line-clamp-2">' + (item.prompt || '') + '</p>' +
+              '<div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">' +
+                '<span class="px-2 py-0.5 rounded-md bg-white/5 font-mono">Key #' + (item.keyIndex || 1) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-md bg-electric-500/10 text-electric-300 font-mono">' + (item.model || 'gemini-3.5-flash') + '</span>' +
+                linkHtml +
+              '</div>' +
+              '<div class="flex items-center gap-2 pt-1 mt-auto">' +
+                '<button type="button" data-preview-id="' + item.id + '" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-electric-600/25 text-blue-200 border border-electric-500/30 hover:bg-electric-600/40 transition">Ko\'rish / Kod</button>' +
+                '<button type="button" data-del-history="' + item.id + '" class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 transition">O\'chirish</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-preview-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = state.history.find(function (h) { return h.id === btn.dataset.previewId; });
+            if (item && item.code) openPreviewModal(item.name, (item.repoName || 'index') + '.html • main', item.code);
+          });
+        });
+        container.querySelectorAll('[data-del-history]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.history = state.history.filter(function (h) { return h.id !== btn.dataset.delHistory; });
+            saveUserData();
+            renderHistory();
+            showToast('Tarixdan o\'chirildi', 'info');
+          });
+        });
+        updateStatsUI();
+      }
+
+      async function sendTelegramMessage(text) {
+        const botName = state.telegram.botName;
+        const botToken = state.telegram.botToken;
+        const chatId = state.telegram.chatId;
+        if (!botToken || !chatId) return { ok: false, skipped: true };
+        const prefix = botName ? '🤖 *' + botName + '*\n' : '🤖 *Shaxsiy Agent*\n';
+        try {
+          const res = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text: prefix + text, parse_mode: 'Markdown' })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            state.stats.totalTelegram = (state.stats.totalTelegram || 0) + 1;
+            saveUserData();
+            updateStatsUI();
+            return { ok: true };
+          }
+          return { ok: false, error: data.description || 'Telegram xatoligi' };
+        } catch (e) {
+          return { ok: false, error: e.message };
+        }
+      }
+
+      async function generateWebsiteWithFailover(prompt) {
+        if (!state.geminiKeys.length) {
+          throw new Error('Kamida 1 ta Gemini API kalit qo\'shing ("Gemini API" bo\'limida).');
+        }
+        const selectedModel = getActiveModelId();
+        const systemInstruction = 'Siz professional veb-dasturchisiz. Foydalanuvchi so\'ragan veb-saytni TO\'LIQ, chiroyli, zamonaviy, mobil va kompyuterga moslashtirilgan YAGONA HTML fayl ko\'rinishida yozing (ichida Tailwind CDN yoki CSS va JS bo\'lsin). Matnlar o\'zbek tilida bo\'lsin. Javobda FAQAT toza HTML kod qaytaring.';
+        let attempts = 0;
+
+        for (let i = 0; i < state.geminiKeys.length; i++) {
+          const keyObj = state.geminiKeys[i];
+          if (keyObj.status === 'exhausted') continue;
+          attempts++;
+          logConsole('Model: ' + selectedModel + ' | Kalit #' + (i + 1) + ' (' + maskKey(keyObj.key) + ') sinab ko\'rilmoqda...', 'text-electric-400');
+          await sendTelegramMessage('⚡ Model: `' + selectedModel + '`\nAPI kalit *#' + (i + 1) + '* ishlatilmoqda...');
+
+          try {
+            const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(selectedModel) + ':generateContent?key=' + encodeURIComponent(keyObj.key);
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.7, maxOutputTokens: 8192 }
+              })
+            });
+
+            state.stats.totalCalls = (state.stats.totalCalls || 0) + 1;
+            keyObj.requests = (keyObj.requests || 0) + 1;
+
+            if (res.status === 429 || res.status === 403) {
+              keyObj.status = 'exhausted';
+              keyObj.lastError = 'Limit tugadi (' + res.status + ')';
+              saveUserData();
+              renderKeys();
+              logConsole('⚠️ Kalit #' + (i + 1) + ' limiti tugadi (' + res.status + '). Keyingisiga o\'tilmoqda...', 'text-amber-400');
+              showToast('Kalit #' + (i + 1) + ' limiti tugadi — keyingisiga o\'tildi', 'warn');
+              await sendTelegramMessage('⚠️ Kalit *#' + (i + 1) + '* limiti tugadi. Keyingi kalitga o\'tilmoqda...');
+              continue;
+            }
+
+            if (!res.ok) {
+              const errData = await res.json().catch(function () { return {}; });
+              keyObj.status = 'error';
+              keyObj.lastError = (errData && errData.error && errData.error.message ? errData.error.message.slice(0, 40) : 'HTTP ' + res.status);
+              saveUserData();
+              renderKeys();
+              logConsole('❌ Kalit #' + (i + 1) + ' xatosi: ' + keyObj.lastError, 'text-rose-400');
+              continue;
+            }
+
+            const data = await res.json();
+            let rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+            rawText = rawText.replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+            if (!rawText || (rawText.indexOf('<html') === -1 && rawText.indexOf('<!DOCTYPE') === -1 && rawText.indexOf('<body') === -1)) {
+              throw new Error('AI to\'liq HTML kod qaytarmadi.');
+            }
+            keyObj.status = 'active';
+            keyObj.lastError = '';
+            saveUserData();
+            renderKeys();
+            return { code: rawText, keyIndex: i + 1, model: selectedModel };
+          } catch (err) {
+            keyObj.lastError = err.message.slice(0, 40);
+            logConsole('❌ Kalit #' + (i + 1) + ' xatosi: ' + err.message, 'text-rose-400');
+          }
+        }
+        if (attempts === 0) throw new Error('Barcha Gemini API kalitlarning limiti tugagan.');
+        throw new Error('Hech bir Gemini API kalit orqali kod olib bo\'lmadi.');
+      }
+
+      async function pushToGitHub(repoName, htmlCode) {
+        const token = state.github.token;
+        const username = state.github.username;
+        if (!token || !username) return { ok: false, skipped: true, reason: 'GitHub token yoki Username kiritilmagan' };
+        const headers = { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+        let repoUrl = 'https://github.com/' + username + '/' + repoName;
+        try {
+          const checkRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName, { headers: headers });
+          if (checkRes.status === 404) {
+            logConsole('GitHub da "' + repoName + '" reposi yaratilmoqda...', 'text-electric-400');
+            const createRes = await fetch('https://api.github.com/user/repos', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({ name: repoName, description: 'Shaxsiy Agent yaratgan sayt', private: false, auto_init: true })
+            });
+            if (!createRes.ok) {
+              const err = await createRes.json().catch(function () { return {}; });
+              return { ok: false, error: err.message || 'Repo yaratib bo\'lmadi (' + createRes.status + ')' };
+            }
+            const created = await createRes.json();
+            repoUrl = created.html_url || repoUrl;
+            await new Promise(function (r) { setTimeout(r, 1200); });
+          }
+          let sha;
+          const fileCheck = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html?ref=main', { headers: headers });
+          if (fileCheck.ok) {
+            const fcJson = await fileCheck.json();
+            sha = fcJson.sha;
+          }
+
+          const base64Content = btoa(unescape(encodeURIComponent(htmlCode)));
+          const putBody = { message: 'Shaxsiy Agent: sayt yangilandi (main)', content: base64Content, branch: 'main' };
+          if (sha) putBody.sha = sha;
+
+          const putRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html', {
+            method: 'PUT', headers: headers, body: JSON.stringify(putBody)
+          });
+          if (!putRes.ok) {
+            const err = await putRes.json().catch(function () { return {}; });
+            return { ok: false, error: err.message || 'Push xatoligi (' + putRes.status + ')' };
+          }
+          state.stats.totalPushes = (state.stats.totalPushes || 0) + 1;
+          saveUserData();
+          updateStatsUI();
+          return { ok: true, url: repoUrl };
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      }
+
+      function openPreviewModal(title, subtitle, code) {
+        state.modalCode = code;
+        $('modal-title').textContent = title || 'Sayt ko\'rinishi';
+        $('modal-subtitle').textContent = subtitle || 'index.html • main';
+        $('preview-iframe').classList.remove('hidden');
+        $('preview-code-area').classList.add('hidden');
+        $('modal-toggle-view').textContent = 'Kodni ko\'rish';
+        $('preview-iframe').srcdoc = code;
+        $('preview-code-area').value = code;
+        $('preview-modal').classList.remove('hidden');
+      }
+      $('modal-close-btn').addEventListener('click', function () { $('preview-modal').classList.add('hidden'); });
+      $('modal-toggle-view').addEventListener('click', function () {
+        const showingCode = $('preview-iframe').classList.contains('hidden');
+        $('preview-iframe').classList.toggle('hidden', !showingCode);
+        $('preview-code-area').classList.toggle('hidden', showingCode);
+        $('modal-toggle-view').textContent = showingCode ? 'Kodni ko\'rish' : 'Saytni ko\'rish';
+      });
+      $('modal-copy-btn').addEventListener('click', function () {
+        const ta = $('preview-code-area');
+        const wasHidden = ta.classList.contains('hidden');
+        if (wasHidden) ta.classList.remove('hidden');
+        ta.select();
+        document.execCommand('copy');
+        if (wasHidden) ta.classList.add('hidden');
+        showToast('HTML kod nusxalandi!', 'success');
+      });
+      $('modal-download-btn').addEventListener('click', function () {
+        const blob = new Blob([state.modalCode], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('index.html yuklab olindi', 'success');
+      });
+
+      // BUILD PIPELINE: 01 Nom -> 02 Kod -> 03 Sifat -> 04 GitHub joylash -> 05 Tayyor!
+      $('build-btn').addEventListener('click', async function () {
+        if (state.isBuilding) return;
+        const prompt = $('site-prompt').value.trim();
+        if (!prompt) { showToast('Iltimos, qanday sayt yaratishni yozing!', 'warn'); return; }
+
+        const rawName = $('project-name').value.trim();
+        const displayName = rawName || prompt.slice(0, 36);
+        const repoName = slugify(rawName || ('agent-site-' + Date.now().toString().slice(-5)));
+
+        state.isBuilding = true;
+        $('build-btn').disabled = true;
+        $('build-console').innerHTML = '';
+        $('build-status-dot').className = 'w-2 h-2 rounded-full bg-electric-500 animate-ping';
+
+        const startMs = Date.now();
+        clearInterval(timerInterval);
+        timerInterval = setInterval(function () {
+          $('build-timer').textContent = ((Date.now() - startMs) / 1000).toFixed(1) + 's';
+        }, 100);
+
+        try {
+          // 01 — Nom
+          setProgress(20, 1, []);
+          logConsole('[01 Nom] Loyiha va repo nomi aniqlandi: "' + displayName + '" (' + repoName + ')', 'text-white');
+          await sendTelegramMessage('🚀 *01 — Nom*\nLoyiha: ' + displayName + '\nRepo: `' + repoName + '`\nBranch: `main`');
+
+          // 02 — Kod
+          setProgress(40, 2, [1]);
+          const activeModel = getActiveModelId();
+          logConsole('[02 Kod] Model "' + activeModel + '" orqali veb-sayt kodi yaratilmoqda...', 'text-electric-400');
+          const result = await generateWebsiteWithFailover(prompt);
+          const code = result.code;
+          const keyIndex = result.keyIndex;
+          const model = result.model;
+
+          // 03 — Sifat
+          setProgress(60, 3, [1, 2]);
+          logConsole('[03 Sifat] Kod sifati va to\'liqligi tekshirilmoqda...', 'text-cyan-300');
+          const hasHtml = /<html[\s>]/i.test(code) || /<!DOCTYPE/i.test(code);
+          const codeSizeKb = (new Blob([code]).size / 1024).toFixed(1);
+          logConsole(
+            hasHtml
+              ? '✅ [03 Sifat] Kod sifati tasdiqlandi (' + codeSizeKb + ' KB, Model: ' + model + ', Key #' + keyIndex + ').'
+              : '⚠️ [03 Sifat] Qisman HTML (' + codeSizeKb + ' KB), davom etilmoqda...',
+            hasHtml ? 'text-emerald-400' : 'text-amber-300'
+          );
+          await sendTelegramMessage('🔍 *03 — Sifat*\nHajmi: ' + codeSizeKb + ' KB\nModel: `' + model + '`\nAPI Key: #' + keyIndex);
+
+          state.lastGenerated = { name: displayName, repoName: repoName, code: code };
+          $('preview-last-btn').classList.remove('hidden');
+
+          // 04 — GitHub joylash
+          setProgress(80, 4, [1, 2, 3]);
+          logConsole('[04 GitHub joylash] "' + repoName + '" (main branch) ga yuklanmoqda...', 'text-electric-400');
+          const ghRes = await pushToGitHub(repoName, code);
+          let finalUrl = '';
+          if (ghRes.ok) {
+            finalUrl = ghRes.url;
+            logConsole('✅ [04 GitHub joylash] Yuklandi: ' + finalUrl, 'text-emerald-400');
+            showToast('GitHub (main) ga yuklandi!', 'success');
+          } else if (ghRes.skipped) {
+            logConsole('ℹ️ [04 GitHub joylash] O\'tkazib yuborildi: ' + ghRes.reason, 'text-amber-300');
+          } else {
+            logConsole('⚠️ [04 GitHub joylash] Xatolik: ' + ghRes.error, 'text-rose-400');
+            showToast('GitHub xatoligi: ' + ghRes.error, 'error');
+          }
+
+          // 05 — Tayyor!
+          setProgress(100, 5, [1, 2, 3, 4]);
+          const now = new Date();
+          const dateText = now.toLocaleString('uz-UZ');
+          state.history.push({
+            id: String(Date.now()),
+            name: displayName,
+            repoName: repoName,
+            prompt: prompt,
+            code: code,
+            branch: 'main',
+            keyIndex: keyIndex,
+            model: model,
+            githubUrl: finalUrl,
+            createdAt: now.toISOString(),
+            dateText: dateText
+          });
+          saveUserData();
+          renderHistory();
+
+          await sendTelegramMessage('✅ *05 — Tayyor!*\nNomi: ' + displayName + '\nVaqt: ' + dateText + '\nModel: `' + model + '`\nAPI Key: #' + keyIndex + '\nBranch: `main`' + (finalUrl ? '\nSilka: ' + finalUrl : ''));
+          setProgress(100, 0, [1, 2, 3, 4, 5]);
+          logConsole('🎉 [05 Tayyor!] Barcha bosqichlar muvaffaqiyatli yakunlandi!', 'text-emerald-400 font-bold');
+          showToast('Veb-sayt muvaffaqiyatli yaratildi!', 'success');
+          openPreviewModal(displayName, repoName + ' • main', code);
+        } catch (err) {
+          logConsole('❌ Xatolik: ' + err.message, 'text-rose-400 font-bold');
+          showToast(err.message, 'error');
+          await sendTelegramMessage('❌ *Xatolik:* ' + err.message);
+        } finally {
+          clearInterval(timerInterval);
+          state.isBuilding = false;
+          $('build-btn').disabled = false;
+          $('build-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+        }
+      });
+
+      $('preview-last-btn').addEventListener('click', function () {
+        if (state.lastGenerated) openPreviewModal(state.lastGenerated.name, state.lastGenerated.repoName + ' • main', state.lastGenerated.code);
+      });
+
+      // Bulk API Keys
+      $('add-keys-btn').addEventListener('click', function () {
+        const raw = $('bulk-keys-input').value.trim();
+        if (!raw) { showToast('Kamida 1 ta API kalit kiriting', 'warn'); return; }
+        const lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l.length > 10; });
+        if (!lines.length) { showToast('Yaroqli API kalit topilmadi', 'warn'); return; }
+        const existing = new Set(state.geminiKeys.map(function (k) { return k.key; }));
+        let added = 0;
+        lines.forEach(function (key) {
+          if (!existing.has(key)) {
+            state.geminiKeys.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), key: key, status: 'active', requests: 0, lastError: '' });
+            added++;
+          }
+        });
+        $('bulk-keys-input').value = '';
         saveUserData();
-        loadUserData(currentLogin);
-        showToast('Barcha ma\'lumotlar muvaffaqiyatli tiklandi!', 'success');
-      } catch (e) {
-        showToast('Noto\'g\'ri sinxron kod yoki JSON fayl!', 'error');
+        renderKeys();
+        showToast(added + ' ta yangi Gemini API kalit qo\'shildi!', 'success');
+      });
+
+      $('reset-all-keys-btn').addEventListener('click', function () {
+        state.geminiKeys.forEach(function (k) { k.status = 'active'; k.lastError = ''; });
+        saveUserData();
+        renderKeys();
+        showToast('Barcha kalitlar Faol holatga tiklandi', 'success');
+      });
+      $('quick-backup-keys-btn').addEventListener('click', function () { $('export-file-btn').click(); });
+
+      // GitHub
+      $('github-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.github.token = $('gh-token').value.trim();
+        state.github.username = $('gh-username').value.trim();
+        saveUserData();
+        showToast('GitHub sozlamalari saqlandi (branch: main)', 'success');
+      });
+
+      $('gh-check-btn').addEventListener('click', async function () {
+        const token = $('gh-token').value.trim();
+        const box = $('gh-status-box');
+        if (!token) { showToast('Avval GitHub Token kiriting', 'warn'); return; }
+        box.classList.remove('hidden');
+        box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-electric-500/10 border-electric-500/30 text-electric-400';
+        box.textContent = 'GitHub bilan ulanish tekshirilmoqda...';
+        try {
+          const res = await fetch('https://api.github.com/user', {
+            headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          $('gh-username').value = data.login || $('gh-username').value;
+          state.github.token = token;
+          state.github.username = data.login || $('gh-username').value;
+          saveUserData();
+          box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
+          box.textContent = '✅ Ulandi! Foydalanuvchi: @' + data.login + ' (branch: main)';
+          showToast('GitHub ulandi: @' + data.login, 'success');
+        } catch (err) {
+          box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-rose-500/15 border-rose-500/35 text-rose-300';
+          box.textContent = '❌ Ulanib bo\'lmadi: ' + err.message + '. Tokenni tekshiring.';
+        }
+      });
+
+      // Telegram
+      $('telegram-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.telegram.botName = $('tg-bot-name').value.trim();
+        state.telegram.botToken = $('tg-bot-token').value.trim();
+        state.telegram.chatId = $('tg-chat-id').value.trim();
+        saveUserData();
+        updateStatsUI();
+        showToast('Telegram bot sozlamalari saqlandi!', 'success');
+      });
+
+      $('tg-test-btn').addEventListener('click', async function () {
+        state.telegram.botName = $('tg-bot-name').value.trim();
+        state.telegram.botToken = $('tg-bot-token').value.trim();
+        state.telegram.chatId = $('tg-chat-id').value.trim();
+        if (!state.telegram.botToken || !state.telegram.chatId) {
+          showToast('Bot Token va Chat ID kiriting!', 'warn');
+          return;
+        }
+        saveUserData();
+        const res = await sendTelegramMessage('✅ Test xabar! Shaxsiy Agent muvaffaqiyatli ulandi.');
+        if (res.ok) showToast('Test xabar Telegramga yuborildi!', 'success');
+        else showToast('Telegram xatosi: ' + res.error, 'error');
+      });
+
+      // Sync Export / Import
+      function getExportJson() {
+        return JSON.stringify({
+          app: 'Shaxsiy Agent',
+          login: currentLogin,
+          exportedAt: new Date().toISOString(),
+          data: {
+            geminiKeys: state.geminiKeys,
+            selectedModel: state.selectedModel,
+            github: state.github,
+            telegram: state.telegram,
+            stats: state.stats,
+            history: state.history
+          }
+        }, null, 2);
       }
-    }
-
-    $('import-code-btn').addEventListener('click', () => {
-      const raw = $('sync-code-area').value.trim();
-      if (!raw) { showToast('Avval sinxron kodni joylang', 'warn'); return; }
-      applyImportedData(raw);
-    });
-
-    $('import-file-input').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => applyImportedData(ev.target.result);
-      reader.readAsText(file);
-    });
-
-    // Ilovani ishga tushirish
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedLogin = localStorage.getItem(SESSION_KEY);
-      if (savedLogin) {
-        enterApp(savedLogin);
+      $('export-file-btn').addEventListener('click', function () {
+        const json = getExportJson();
+        $('sync-code-area').value = json;
+        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'shaxsiy-agent-' + currentLogin + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON fayl yuklab olindi!', 'success');
+      });
+      $('export-copy-btn').addEventListener('click', function () {
+        const json = getExportJson();
+        const ta = $('sync-code-area');
+        ta.value = json;
+        ta.select();
+        document.execCommand('copy');
+        showToast('Sinxron kod nusxalandi!', 'success');
+      });
+      function applyImportedData(rawText) {
+        try {
+          const parsed = JSON.parse(rawText);
+          const d = parsed.data || parsed;
+          if (Array.isArray(d.geminiKeys)) state.geminiKeys = d.geminiKeys;
+          if (d.selectedModel) state.selectedModel = d.selectedModel;
+          if (d.github) state.github = d.github;
+          if (d.telegram) state.telegram = d.telegram;
+          if (d.stats) state.stats = d.stats;
+          if (Array.isArray(d.history)) state.history = d.history;
+          saveUserData();
+          loadUserData(currentLogin);
+          showToast('Barcha ma\'lumotlar muvaffaqiyatli tiklandi!', 'success');
+        } catch (e) {
+          showToast('Noto\'g\'ri sinxron kod yoki JSON fayl!', 'error');
+        }
       }
-    });
+      $('import-code-btn').addEventListener('click', function () {
+        const raw = $('sync-code-area').value.trim();
+        if (!raw) { showToast('Avval sinxron kodni joylang', 'warn'); return; }
+        applyImportedData(raw);
+      });
+      $('import-file-input').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) { applyImportedData(ev.target.result); };
+        reader.readAsText(file);
+      });
+
+      // Init
+      populateModelSelects();
+      bindModelSelectors();
+      const savedSession = safeGet(SESSION_KEY);
+      if (savedSession) {
+        enterApp(savedSession);
+      }
+    })();
   </script>
 </body>
 </html>
