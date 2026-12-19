@@ -242,7 +242,7 @@
           <div class="glass rounded-2xl p-4 glow-hover transition">
             <div class="text-[11px] text-slate-400 font-medium">Yaratilgan saytlar</div>
             <div id="stat-sites" class="text-2xl sm:text-3xl font-extrabold text-white font-mono mt-1">0</div>
-            <div class="text-[10px] text-electric-400 mt-1">Main branchda</div>
+            <div class="text-[10px] text-electric-400 mt-1">Pages: main (/)</div>
           </div>
           <div class="glass rounded-2xl p-4 glow-hover transition">
             <div class="text-[11px] text-slate-400 font-medium">Faol Gemini keylar</div>
@@ -252,7 +252,7 @@
           <div class="glass rounded-2xl p-4 glow-hover transition">
             <div class="text-[11px] text-slate-400 font-medium">GitHub yuklashlar</div>
             <div id="stat-pushes" class="text-2xl sm:text-3xl font-extrabold text-electric-500 font-mono mt-1">0</div>
-            <div class="text-[10px] text-slate-400 mt-1">Avto-push</div>
+            <div class="text-[10px] text-slate-400 mt-1">Avto-push + Pages</div>
           </div>
           <div class="glass rounded-2xl p-4 glow-hover transition">
             <div class="text-[11px] text-slate-400 font-medium">Telegram xabarlar</div>
@@ -272,10 +272,10 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
               <div>
                 <h2 class="text-xl sm:text-2xl font-bold text-gradient">AI Veb-Sayt Quruvchi Agent</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Sayt tavsifini yozing — agent kodni yaratadi, GitHub (main) ga yuklaydi va Telegramga hisobot yuboradi.</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Sayt tavsifini yozing — agent kodni yaratadi, GitHub (main) ga yuklaydi, Pages ni <strong>None → main (/)</strong> qiladi va Telegramga hisobot yuboradi.</p>
               </div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-mono px-3 py-1 rounded-full bg-electric-500/15 text-electric-400 border border-electric-500/30 self-start">
-                <span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span> Branch: main
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Pages: None → main (/)
               </span>
             </div>
 
@@ -423,14 +423,19 @@
         <!-- TAB 3: GITHUB -->
         <section id="tab-github" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue max-w-2xl">
-            <div class="flex items-start justify-between gap-3 mb-5">
+            <div class="flex items-start justify-between gap-3 mb-4">
               <div>
                 <h2 class="text-xl sm:text-2xl font-bold text-gradient">GitHub Sozlamalari</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt yaratilganda kod avtomatik ravishda GitHub akkauntingizning <strong>main</strong> branchiga yuklanadi.</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt yaratilganda kod <strong>main</strong> branchga yuklanadi va GitHub Pages avtomatik yoqiladi.</p>
               </div>
               <span class="shrink-0 text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 Branch: main
               </span>
+            </div>
+
+            <div class="mb-5 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span><strong>Har safar Pages sozlamasi avtomatik:</strong> <code class="font-mono bg-obsidian/70 px-1.5 py-0.5 rounded text-emerald-300">None → main (/)</code></span>
             </div>
 
             <form id="github-form" class="space-y-4">
@@ -460,7 +465,7 @@
         <section id="tab-telegram" class="tab-panel hidden space-y-5 animate-in">
           <div class="glass-strong rounded-3xl p-5 sm:p-7 glow-blue max-w-2xl">
             <h2 class="text-xl sm:text-2xl font-bold text-gradient">Telegram Bot Sozlamalari</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt boshlanishidan oxirigacha (01 Nom → 05 Tayyor!) barcha jarayonlar Telegram botingizga real vaqtda yuboriladi.</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Veb-sayt boshlanishidan oxirigacha (01 Nom → 05 Tayyor!) barcha jarayonlar, Repo va Pages (Live) silkasi Telegram botingizga real vaqtda yuboriladi.</p>
 
             <form id="telegram-form" class="space-y-4 mt-5">
               <div>
@@ -493,7 +498,7 @@
           <div class="glass-strong rounded-3xl p-5 sm:p-7">
             <div class="mb-5">
               <h2 class="text-xl sm:text-2xl font-bold text-gradient">Yaratilgan Saytlar Tarixi</h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Barcha saytlaringiz soati, havolasi, modeli, API kaliti va kodi bilan shu yerda saqlanadi.</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Barcha saytlaringiz soati, <strong>Repo</strong> va <strong>Pages (Live)</strong> havolalari, modeli, API kaliti va kodi bilan shu yerda saqlanadi.</p>
             </div>
             <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="col-span-full text-center py-10 text-sm text-slate-500">Hozircha yaratilgan saytlar tarixi bo'sh.</div>
@@ -1119,9 +1124,12 @@
           return new Date(b.createdAt) - new Date(a.createdAt);
         });
         container.innerHTML = sorted.map(function (item) {
-          const linkHtml = item.githubUrl
-            ? '<a href="' + item.githubUrl + '" target="_blank" rel="noopener noreferrer" class="text-electric-400 hover:underline truncate max-w-[200px]">GitHub silka ↗</a>'
-            : '<span class="text-slate-500">Lokal kod</span>';
+          const pagesBtn = item.pagesUrl
+            ? '<a href="' + item.pagesUrl + '" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/30 transition inline-flex items-center gap-1">Pages (Live) ↗</a>'
+            : '';
+          const repoBtn = item.githubUrl
+            ? '<a href="' + item.githubUrl + '" target="_blank" rel="noopener noreferrer" class="py-1.5 px-3 rounded-lg text-[11px] font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition inline-flex items-center gap-1">Repo ↗</a>'
+            : '';
           return (
             '<div class="p-4 sm:p-5 rounded-2xl bg-obsidian/75 border border-electric-500/20 glow-hover transition flex flex-col gap-3">' +
               '<div class="flex items-start justify-between gap-2">' +
@@ -1129,14 +1137,14 @@
                   '<div class="font-bold text-sm text-white truncate">' + (item.name || 'Nomsiz sayt') + '</div>' +
                   '<div class="text-[11px] text-slate-400 mt-0.5 font-mono">' + (item.dateText || item.createdAt) + '</div>' +
                 '</div>' +
-                '<span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-electric-500/15 text-electric-400 border border-electric-500/30">' + (item.branch || 'main') + '</span>' +
+                '<span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">' + (item.branch || 'main') + '</span>' +
               '</div>' +
               '<p class="text-xs text-slate-300 line-clamp-2">' + (item.prompt || '') + '</p>' +
               '<div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">' +
                 '<span class="px-2 py-0.5 rounded-md bg-white/5 font-mono">Key #' + (item.keyIndex || 1) + '</span>' +
                 '<span class="px-2 py-0.5 rounded-md bg-electric-500/10 text-electric-300 font-mono">' + (item.model || 'gemini-3.5-flash') + '</span>' +
-                linkHtml +
               '</div>' +
+              ((pagesBtn || repoBtn) ? '<div class="flex flex-wrap items-center gap-2">' + pagesBtn + repoBtn + '</div>' : '') +
               '<div class="flex items-center gap-2 pt-1 mt-auto">' +
                 '<button type="button" data-preview-id="' + item.id + '" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-electric-600/25 text-blue-200 border border-electric-500/30 hover:bg-electric-600/40 transition">Ko\'rish / Kod</button>' +
                 '<button type="button" data-del-history="' + item.id + '" class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 hover:bg-rose-500/25 transition">O\'chirish</button>' +
@@ -1258,12 +1266,46 @@
         throw new Error('Hech bir Gemini API kalit orqali kod olib bo\'lmadi.');
       }
 
+      // Automatically enable GitHub Pages and switch branch from None to main (/)
+      async function enableGitHubPagesMain(username, repoName, token) {
+        const pagesUrlApi = 'https://api.github.com/repos/' + username + '/' + repoName + '/pages';
+        const headers = {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+        const body = JSON.stringify({
+          source: { branch: 'main', path: '/' }
+        });
+
+        try {
+          let res = await fetch(pagesUrlApi, { method: 'POST', headers: headers, body: body });
+          if (res.status === 409) {
+            // Pages already exists -> force source branch to main (/)
+            res = await fetch(pagesUrlApi, { method: 'PUT', headers: headers, body: body });
+          }
+          if (res.ok || res.status === 201 || res.status === 204) {
+            const liveUrl = 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/';
+            logConsole('✅ GitHub Pages: None → main (/) avtomatik yoqildi!', 'text-emerald-400 font-bold');
+            logConsole('🌐 Live sayt: ' + liveUrl, 'text-electric-400');
+            return { ok: true, pagesUrl: liveUrl };
+          }
+          const err = await res.json().catch(function () { return {}; });
+          logConsole('⚠️ GitHub Pages sozlanmadi (' + res.status + '): ' + (err.message || 'Noma\'lum xato'), 'text-amber-300');
+          return { ok: false, pagesUrl: 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/', error: err.message || ('HTTP ' + res.status) };
+        } catch (err) {
+          logConsole('⚠️ GitHub Pages sozlashda xatolik: ' + err.message, 'text-amber-300');
+          return { ok: false, pagesUrl: 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/', error: err.message };
+        }
+      }
+
       async function pushToGitHub(repoName, htmlCode) {
         const token = state.github.token;
         const username = state.github.username;
         if (!token || !username) return { ok: false, skipped: true, reason: 'GitHub token yoki Username kiritilmagan' };
-        const headers = { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+        const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
         let repoUrl = 'https://github.com/' + username + '/' + repoName;
+        let pagesUrl = 'https://' + username.toLowerCase() + '.github.io/' + repoName + '/';
         try {
           const checkRes = await fetch('https://api.github.com/repos/' + username + '/' + repoName, { headers: headers });
           if (checkRes.status === 404) {
@@ -1281,6 +1323,7 @@
             repoUrl = created.html_url || repoUrl;
             await new Promise(function (r) { setTimeout(r, 1200); });
           }
+
           let sha;
           const fileCheck = await fetch('https://api.github.com/repos/' + username + '/' + repoName + '/contents/index.html?ref=main', { headers: headers });
           if (fileCheck.ok) {
@@ -1299,10 +1342,16 @@
             const err = await putRes.json().catch(function () { return {}; });
             return { ok: false, error: err.message || 'Push xatoligi (' + putRes.status + ')' };
           }
+
+          // Switch GitHub Pages from None -> main (/)
+          logConsole('GitHub Pages branch "None" → "main (/)" qilinmoqda...', 'text-electric-400');
+          const pagesRes = await enableGitHubPagesMain(username, repoName, token);
+          pagesUrl = pagesRes.pagesUrl || pagesUrl;
+
           state.stats.totalPushes = (state.stats.totalPushes || 0) + 1;
           saveUserData();
           updateStatsUI();
-          return { ok: true, url: repoUrl };
+          return { ok: true, url: repoUrl, pagesUrl: pagesUrl, pagesEnabled: pagesRes.ok };
         } catch (err) {
           return { ok: false, error: err.message };
         }
@@ -1398,15 +1447,22 @@
           state.lastGenerated = { name: displayName, repoName: repoName, code: code };
           $('preview-last-btn').classList.remove('hidden');
 
-          // 04 — GitHub joylash
+          // 04 — GitHub joylash + Pages: None -> main (/)
           setProgress(80, 4, [1, 2, 3]);
           logConsole('[04 GitHub joylash] "' + repoName + '" (main branch) ga yuklanmoqda...', 'text-electric-400');
           const ghRes = await pushToGitHub(repoName, code);
           let finalUrl = '';
+          let finalPagesUrl = '';
           if (ghRes.ok) {
             finalUrl = ghRes.url;
-            logConsole('✅ [04 GitHub joylash] Yuklandi: ' + finalUrl, 'text-emerald-400');
-            showToast('GitHub (main) ga yuklandi!', 'success');
+            finalPagesUrl = ghRes.pagesUrl;
+            logConsole('✅ [04 GitHub joylash] Repo yuklandi: ' + finalUrl, 'text-emerald-400');
+            showToast('GitHub (main) ga yuklandi va Pages yoqildi!', 'success');
+            await sendTelegramMessage(
+              '📦 *04 — GitHub joylash*\nRepo: ' + finalUrl +
+              '\nPages: `None → main (/)`' +
+              '\nLive sayt: ' + finalPagesUrl
+            );
           } else if (ghRes.skipped) {
             logConsole('ℹ️ [04 GitHub joylash] O\'tkazib yuborildi: ' + ghRes.reason, 'text-amber-300');
           } else {
@@ -1428,13 +1484,21 @@
             keyIndex: keyIndex,
             model: model,
             githubUrl: finalUrl,
+            pagesUrl: finalPagesUrl,
             createdAt: now.toISOString(),
             dateText: dateText
           });
           saveUserData();
           renderHistory();
 
-          await sendTelegramMessage('✅ *05 — Tayyor!*\nNomi: ' + displayName + '\nVaqt: ' + dateText + '\nModel: `' + model + '`\nAPI Key: #' + keyIndex + '\nBranch: `main`' + (finalUrl ? '\nSilka: ' + finalUrl : ''));
+          await sendTelegramMessage(
+            '✅ *05 — Tayyor!*\nNomi: ' + displayName +
+            '\nVaqt: ' + dateText +
+            '\nModel: `' + model + '`\nAPI Key: #' + keyIndex +
+            '\nBranch: `main` (Pages: `main /`)' +
+            (finalUrl ? '\nRepo: ' + finalUrl : '') +
+            (finalPagesUrl ? '\nLive sayt: ' + finalPagesUrl : '')
+          );
           setProgress(100, 0, [1, 2, 3, 4, 5]);
           logConsole('🎉 [05 Tayyor!] Barcha bosqichlar muvaffaqiyatli yakunlandi!', 'text-emerald-400 font-bold');
           showToast('Veb-sayt muvaffaqiyatli yaratildi!', 'success');
@@ -1489,7 +1553,7 @@
         state.github.token = $('gh-token').value.trim();
         state.github.username = $('gh-username').value.trim();
         saveUserData();
-        showToast('GitHub sozlamalari saqlandi (branch: main)', 'success');
+        showToast('GitHub sozlamalari saqlandi (Pages: None → main /)', 'success');
       });
 
       $('gh-check-btn').addEventListener('click', async function () {
@@ -1501,7 +1565,7 @@
         box.textContent = 'GitHub bilan ulanish tekshirilmoqda...';
         try {
           const res = await fetch('https://api.github.com/user', {
-            headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github+json' }
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
@@ -1510,7 +1574,7 @@
           state.github.username = data.login || $('gh-username').value;
           saveUserData();
           box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
-          box.textContent = '✅ Ulandi! Foydalanuvchi: @' + data.login + ' (branch: main)';
+          box.textContent = '✅ Ulandi! Foydalanuvchi: @' + data.login + ' (Pages: None → main /)';
           showToast('GitHub ulandi: @' + data.login, 'success');
         } catch (err) {
           box.className = 'mt-4 text-xs rounded-xl px-4 py-3 border bg-rose-500/15 border-rose-500/35 text-rose-300';
